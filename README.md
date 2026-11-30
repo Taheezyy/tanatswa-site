@@ -55,6 +55,8 @@ git push
 
 The site is published with GitHub Pages (**Settings > Pages**: deploy from branch **main**, folder **/ (root)**). Every push to `main` updates the live site after a minute or two.
 
+**Version tags:** in `index.html` and `products.html`, the CSS and script links end in `?v=` plus a date (for example `css/styles.css?v=20261130`). When you change `css/styles.css` or any file in `js/`, change that date in both pages, so returning visitors' browsers fetch the new file instead of an old saved copy.
+
 ## 4. Share preview image
 
 WhatsApp, Facebook and X need **full web addresses**. They are set for https://taheezyy.github.io/tanatswa-site/. If the site ever moves (new repository name, username or domain), update these three lines in the `<head>` of **both** `index.html` and `products.html`:
