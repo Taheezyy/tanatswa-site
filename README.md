@@ -14,8 +14,9 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 
 ## Folder map
 
-- `index.html` - Home page (animated logo, "Shop products" button)
-- `products.html` - Products page
+- `index.html` - Home page (animated logo, product cards, "Why Tanatswa")
+- `products.html` - Products page (jump links, full details and pictures)
+- `js/home.js`, `js/products.js`, `js/main.js` - build the pages from `config.js` (no need to edit)
 - `js/config.js` - **the file you edit**: prices, links, text, product images
 - `css/styles.css` - colours and layout (colours are at the top)
 - `assets/` - product images (WebP; `-large` copies are for zooming) and the share-preview image
@@ -26,7 +27,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 
 1. Open `js/config.js`.
 2. Change only the text between the quote marks, for example `price: "AED 25.50"` or `buyUrl: "https://payhip.com/b/vXpc6"`. The price lives only in `config.js` (it is not written in the page descriptions). Links must start with `https://`.
-3. `storeUrl` is the Payhip store link used in the footer of both pages. `contactEmail` is the footer email.
+3. `storeUrl` is the Payhip store link used in the footer of both pages. `contactEmail` is the footer email. `instagramUrl` is the Instagram link in the footer.
 4. Save, then commit and push (see step 3). Refresh the live site after a minute.
 
 If the Products page only shows "See our products on the Payhip store", there is a typo in `config.js` (usually a missing comma or quote mark).
@@ -38,7 +39,7 @@ Note: `index.html` and `products.html` also hold the same store link and email a
 1. Put the product pictures in `assets/` (WebP, about 1000 px wide, under 300 KB each). Optional: add a copy at exactly twice the width and height and name it in `zoomSrc`, so the picture stays sharp when a visitor zooms in.
 2. In `js/config.js`, inside the `products: [ ... ]` list, copy the whole `{ ... }` block of the existing product.
 3. Paste it after the existing block and put a comma `,` between the two blocks.
-4. Give it a new unique `id` (lowercase, dashes), then change the name, price, description, `buyUrl`, list and images.
+4. Give it a new unique `id` (lowercase, dashes), then change the name, price, `short` (the one line on the home page card), description, `buyUrl`, list and images. The product shows up on both the home page grid and the Products page automatically.
    Every image needs `alt` text describing what is in the picture, and the real `width` and `height` in pixels.
 5. The "More products coming soon" card is the `comingSoon` section in the same file. Set it to `null` to hide it.
 

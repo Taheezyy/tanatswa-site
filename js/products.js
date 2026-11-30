@@ -235,6 +235,7 @@
   function buildProduct(p, i) {
     var article = el("article", "product card");
     article.setAttribute("aria-labelledby", "name-product-" + i);
+    if (p.id) article.id = p.id;
 
     var mainFrame = el("div", "product__image frame");
     var thumbs = el("div", "product__thumbs");
@@ -248,8 +249,10 @@
     });
     var name = el("h2", "product__name", p.name || "Product");
     name.id = "name-product-" + i;
-    details.appendChild(name);
-    if (p.price) details.appendChild(el("p", "product__price", p.price));
+    var head = el("div", "product__head");
+    head.appendChild(name);
+    if (p.price) head.appendChild(el("p", "product__price" + (/free/i.test(p.price) ? " product__price--free" : ""), p.price));
+    details.appendChild(head);
 
     var buy = el("a", "btn btn--buy", p.buyLabel || "Buy");
     var href = safeUrl(p.buyUrl);
@@ -282,11 +285,19 @@
     return article;
   }
 
+  var jump = document.getElementById("product-jump");
   var shown = 0;
   list(cfg && cfg.products).forEach(function (p, i) {
     try {
       root.appendChild(buildProduct(p, i));
       shown++;
+      if (jump && p.id) {
+        var a = el("a", "jump__chip");
+        a.href = "#" + p.id;
+        a.appendChild(el("span", "jump__name", p.name || "Product"));
+        if (p.price) a.appendChild(el("span", "jump__price", p.price));
+        jump.appendChild(a);
+      }
     } catch (e) {
       console.error("config.js: product #" + (i + 1) + " could not be shown:", e);
     }

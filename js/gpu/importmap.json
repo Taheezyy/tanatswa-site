@@ -1,0 +1,7 @@
+{
+  "imports": {
+    "vgpu": "./js/vendor/vgpu/dist/index.js",
+    "@vgpu/core": "./js/vendor/@vgpu/core/dist/index.js",
+    "@vgpu/wgsl": "./js/vendor/@vgpu/wgsl/dist/index.js"
+  }
+}

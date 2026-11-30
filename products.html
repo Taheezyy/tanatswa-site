@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products | Tanatswa Inc</title>
-  <meta name="description" content="CV Builder Master Kit: editable CV and cover letter templates for Gulf job seekers, by Tanatswa Inc.">
+  <meta name="description" content="CV templates, a job hunt tracker and a free Dubai guide for Gulf job seekers, by Tanatswa Inc.">
   <meta name="theme-color" content="#050507">
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tanatswa Inc">
   <meta property="og:title" content="Products | Tanatswa Inc">
-  <meta property="og:description" content="CV Builder Master Kit: editable CV and cover letter templates for Gulf job seekers, by Tanatswa Inc.">
+  <meta property="og:description" content="CV templates, a job hunt tracker and a free Dubai guide for Gulf job seekers, by Tanatswa Inc.">
   <meta property="og:url" content="https://taheezyy.github.io/tanatswa-site/products.html">
   <meta property="og:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Tanatswa Inc logo: a gold-rimmed eclipse behind the wordmark">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Products | Tanatswa Inc">
-  <meta name="twitter:description" content="CV Builder Master Kit: editable CV and cover letter templates for Gulf job seekers, by Tanatswa Inc.">
+  <meta name="twitter:description" content="CV templates, a job hunt tracker and a free Dubai guide for Gulf job seekers, by Tanatswa Inc.">
   <meta name="twitter:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image.jpg">
 
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,25 +40,42 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main" class="page">
     <h1>Products</h1>
+    <p class="page__intro">Everything is a digital download from our Payhip store. Pick a product to jump to it.</p>
+    <nav class="jump" id="product-jump" aria-label="Jump to a product"></nav>
     <div id="products-root">
       <!-- Removed by js/products.js as soon as a product is shown -->
       <p class="products-fallback">See our products on the <a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener">Payhip store</a>.</p>
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="contact">
     <div class="site-footer__inner">
-      <h2>Contact</h2>
-      <p>Questions about an order? Email us.</p>
-      <a href="mailto:tanatswainc@gmail.com" data-contact-email>tanatswainc@gmail.com</a>
-      <p><a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener" data-store-link>Visit our Payhip store</a></p>
-      <p class="copyright">&copy; <span data-year>2026</span> Tanatswa Inc</p>
+      <div class="site-footer__brand">
+        <a class="header-logo" href="index.html" aria-label="Tanatswa Inc, home">
+          <span class="mini-eclipse" aria-hidden="true"></span>
+          <span aria-hidden="true">tanatswa<span class="header-logo__dot"></span></span>
+        </a>
+        <p>Simple digital products for job seekers and students.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Contact</h2>
+        <p>Questions about an order? Email us.</p>
+        <a href="mailto:tanatswainc@gmail.com" data-contact-email>tanatswainc@gmail.com</a>
+      </div>
+      <div class="site-footer__col">
+        <h2>Find us</h2>
+        <a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener" data-store-link>Payhip store</a>
+        <a href="https://www.instagram.com/tanatswa.inc/" target="_blank" rel="noopener" data-instagram-link>Instagram @tanatswa.inc</a>
+      </div>
     </div>
+    <p class="copyright">&copy; <span data-year>2026</span> Tanatswa Inc</p>
   </footer>
 
   <script src="js/config.js"></script>

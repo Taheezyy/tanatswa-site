@@ -18,6 +18,9 @@ window.TANATSWA = {
   // Email shown and linked in the footer of every page.
   contactEmail: "tanatswainc@gmail.com",
 
+  // Instagram page linked in the footer of every page.
+  instagramUrl: "https://www.instagram.com/tanatswa.inc/",
+
   // The quiet card shown under the products. Set to null to hide it.
   comingSoon: {
     heading: "More products coming soon",
@@ -29,6 +32,8 @@ window.TANATSWA = {
   products: [
     {
       id: "cv-builder-master-kit",
+      // One line for the product card on the home page.
+      short: "Editable Gulf-style CV and cover letter templates in Word.",
       name: "CV Builder Master Kit",
       price: "AED 25.50",
       description:
@@ -80,7 +85,53 @@ window.TANATSWA = {
       ]
     },
     {
+      id: "job-hunt-tracker",
+      // One line for the product card on the home page.
+      short: "Track every application, interview and offer in one spreadsheet.",
+      name: "Gulf Job Hunt Tracker",
+      price: "AED 14.50",
+      description:
+        "One spreadsheet for every application, interview and offer in your " +
+        "Gulf job search. Follow-up dates fill in for you, and a red flag shows " +
+        "who to chase today.",
+
+      buyUrl: "https://payhip.com/b/b3cWm",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "1 Excel file (.xlsx) with 7 tabs",
+        "Applications: automatic follow-up dates and a red Due flag",
+        "Interviews and Contacts tabs with reminders",
+        "Offer Compare: salary, allowances, flights and gratuity in AED",
+        "Dashboard: response rate and which job sites get you interviews",
+        "200 rows ready to fill, with an example row on each tab"
+      ],
+
+      compatibility: "Works with Microsoft Excel, WPS Office and Google Sheets",
+
+      images: [
+        {
+          src: "assets/tracker-cover.webp", width: 1000, height: 750,
+          alt: "Gulf Job Hunt Tracker cover showing the dashboard"
+        },
+        {
+          src: "assets/tracker-applications.webp", width: 1000, height: 750,
+          alt: "The Applications tab with follow-up dates and red Due flags"
+        },
+        {
+          src: "assets/tracker-offers.webp", width: 1000, height: 750,
+          alt: "The Offer Compare tab adding up three job offers in AED"
+        },
+        {
+          src: "assets/tracker-inside.webp", width: 1000, height: 750,
+          alt: "The seven tabs included in the tracker"
+        }
+      ]
+    },
+    {
       id: "dubai-guide",
+      // One line for the product card on the home page.
+      short: "Your first week in Dubai, saving money and job hunting, in one PDF.",
       name: "Navigating Dubai: Free Guide",
       price: "Free",
       description:

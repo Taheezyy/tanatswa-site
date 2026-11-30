@@ -19,6 +19,13 @@
     });
   }
 
+  // Instagram links.
+  if (safeUrl(cfg.instagramUrl)) {
+    document.querySelectorAll("[data-instagram-link]").forEach(function (a) {
+      a.href = cfg.instagramUrl;
+    });
+  }
+
   // Contact email links.
   if (cfg.contactEmail) {
     document.querySelectorAll("[data-contact-email]").forEach(function (a) {

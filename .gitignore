@@ -1,0 +1,4 @@
+# Not published: internal notes and Claude settings
+docs/
+.claude/
+CLAUDE.md

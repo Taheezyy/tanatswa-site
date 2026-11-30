@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tanatswa Inc | Digital products for job seekers</title>
-  <meta name="description" content="Tanatswa Inc makes digital products for job seekers, starting with the CV Builder Master Kit.">
+  <meta name="description" content="Tanatswa Inc makes digital products for job seekers, including CV templates, a job hunt tracker and a free Dubai guide.">
   <meta name="theme-color" content="#050507">
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tanatswa Inc">
   <meta property="og:title" content="Tanatswa Inc | Digital products for job seekers">
-  <meta property="og:description" content="Tanatswa Inc makes digital products for job seekers, starting with the CV Builder Master Kit.">
+  <meta property="og:description" content="Tanatswa Inc makes digital products for job seekers, including CV templates, a job hunt tracker and a free Dubai guide.">
   <meta property="og:url" content="https://taheezyy.github.io/tanatswa-site/">
   <meta property="og:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,11 +24,21 @@
   <meta property="og:image:alt" content="Tanatswa Inc logo: a gold-rimmed eclipse behind the wordmark">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tanatswa Inc | Digital products for job seekers">
-  <meta name="twitter:description" content="Tanatswa Inc makes digital products for job seekers, starting with the CV Builder Master Kit.">
+  <meta name="twitter:description" content="Tanatswa Inc makes digital products for job seekers, including CV templates, a job hunt tracker and a free Dubai guide.">
   <meta name="twitter:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image.jpg">
 
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <!-- Where the browser finds vgpu (copied into js/vendor by vgpu-lab/build.mjs) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "vgpu": "./js/vendor/vgpu/dist/index.js",
+      "@vgpu/core": "./js/vendor/@vgpu/core/dist/index.js",
+      "@vgpu/wgsl": "./js/vendor/@vgpu/wgsl/dist/index.js"
+    }
+  }
+  </script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -39,11 +49,16 @@
       <span aria-hidden="true">tanatswa<span class="header-logo__dot"></span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
       <a href="products.html">Products</a>
+      <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main" class="hero">
+    <!-- Live WebGPU eclipse (js/hero-gpu.js). Hidden until it has drawn a frame;
+         the CSS eclipse below is the fallback. -->
+    <canvas class="hero__gpu" aria-hidden="true"></canvas>
     <!-- The Tanatswa Inc logo, drawn in CSS (see css/styles.css, "Home hero") -->
     <div class="logo">
       <div class="eclipse" aria-hidden="true">
@@ -53,21 +68,67 @@
       </div>
       <h1 class="wordmark reveal-text" aria-label="Tanatswa Inc"><span class="wordmark__name" aria-hidden="true">tanatswa</span><span class="dot" aria-hidden="true"></span><span class="inc" aria-hidden="true">inc</span></h1>
     </div>
-    <p class="tagline reveal-text">Digital products for job seekers.</p>
-    <a class="btn reveal-button" href="products.html">Shop products</a>
+    <p class="tagline reveal-text">Simple digital products for job seekers and students.</p>
+    <div class="hero__actions reveal-button">
+      <a class="btn" href="#shop">See the products</a>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <h2>Contact</h2>
-      <p>Questions about an order? Email us.</p>
-      <a href="mailto:tanatswainc@gmail.com" data-contact-email>tanatswainc@gmail.com</a>
-      <p><a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener" data-store-link>Visit our Payhip store</a></p>
-      <p class="copyright">&copy; <span data-year>2026</span> Tanatswa Inc</p>
+  <section class="section" id="shop" aria-labelledby="shop-title">
+    <div class="section__head">
+      <h2 id="shop-title" class="section__title">Products</h2>
+      <a class="section__link" href="products.html">View all details</a>
     </div>
+    <div class="grid" id="home-products">
+      <!-- Filled by js/home.js from js/config.js -->
+      <p class="products-fallback">See our products on the <a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener">Payhip store</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <h2 id="why-title" class="section__title">Why Tanatswa</h2>
+    <ul class="why">
+      <li class="why__item">
+        <h3>Made for the Gulf</h3>
+        <p>Built around how hiring works in Dubai, the UAE and the wider Gulf, with prices in AED.</p>
+      </li>
+      <li class="why__item">
+        <h3>Works with what you have</h3>
+        <p>Open the files in Word, Excel, WPS Office or Google, on a laptop or a phone.</p>
+      </li>
+      <li class="why__item">
+        <h3>Instant download</h3>
+        <p>Pay securely on Payhip and get your files straight away by email.</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="header-logo" href="index.html" aria-label="Tanatswa Inc, home">
+          <span class="mini-eclipse" aria-hidden="true"></span>
+          <span aria-hidden="true">tanatswa<span class="header-logo__dot"></span></span>
+        </a>
+        <p>Simple digital products for job seekers and students.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Contact</h2>
+        <p>Questions about an order? Email us.</p>
+        <a href="mailto:tanatswainc@gmail.com" data-contact-email>tanatswainc@gmail.com</a>
+      </div>
+      <div class="site-footer__col">
+        <h2>Find us</h2>
+        <a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener" data-store-link>Payhip store</a>
+        <a href="https://www.instagram.com/tanatswa.inc/" target="_blank" rel="noopener" data-instagram-link>Instagram @tanatswa.inc</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span data-year>2026</span> Tanatswa Inc</p>
   </footer>
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+  <script type="module" src="js/hero-gpu.js"></script>
 </body>
 </html>
