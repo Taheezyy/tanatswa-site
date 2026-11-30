@@ -34,6 +34,8 @@ window.TANATSWA = {
       id: "cv-builder-master-kit",
       // One line for the product card on the home page.
       short: "Editable Gulf-style CV and cover letter templates in Word.",
+      // The little 3D icon on the home page card: "sheet", "grid" or "map" (or leave it out).
+      icon: "sheet",
       name: "CV Builder Master Kit",
       price: "AED 25.50",
       description:
@@ -88,6 +90,7 @@ window.TANATSWA = {
       id: "job-hunt-tracker",
       // One line for the product card on the home page.
       short: "Track every application, interview and offer in one spreadsheet.",
+      icon: "grid",
       name: "Gulf Job Hunt Tracker",
       price: "AED 14.50",
       description:
@@ -132,6 +135,7 @@ window.TANATSWA = {
       id: "dubai-guide",
       // One line for the product card on the home page.
       short: "Your first week in Dubai, saving money and job hunting, in one PDF.",
+      icon: "map",
       name: "Navigating Dubai: Free Guide",
       price: "Free",
       description:

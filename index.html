@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image.jpg">
 
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261130">
+  <link rel="stylesheet" href="css/styles.css?v=20261201">
   <!-- Where the browser finds vgpu (copied into js/vendor by vgpu-lab/build.mjs) -->
   <script type="importmap">
   {
@@ -85,7 +85,9 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="why-title">
+  <section class="section section--why" aria-labelledby="why-title">
+    <!-- Drifting gold and blue orbs (js/hero-gpu.js). Hidden without WebGPU. -->
+    <canvas class="why__orbs" aria-hidden="true"></canvas>
     <h2 id="why-title" class="section__title">Why Tanatswa</h2>
     <ul class="why">
       <li class="why__item">
@@ -126,9 +128,9 @@
     <p class="copyright">&copy; <span data-year>2026</span> Tanatswa Inc</p>
   </footer>
 
-  <script src="js/config.js?v=20261130"></script>
-  <script src="js/main.js?v=20261130"></script>
-  <script src="js/home.js?v=20261130"></script>
-  <script type="module" src="js/hero-gpu.js?v=20261130"></script>
+  <script src="js/config.js?v=20261201"></script>
+  <script src="js/main.js?v=20261201"></script>
+  <script src="js/home.js?v=20261201"></script>
+  <script type="module" src="js/hero-gpu.js?v=20261201"></script>
 </body>
 </html>

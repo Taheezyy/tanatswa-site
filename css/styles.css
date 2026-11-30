@@ -130,7 +130,9 @@ a { color: var(--gold); }
   background: radial-gradient(circle at 42% 40%, #2a2522 0%, #141210 70%, #0c0b0a 100%);
   box-shadow:
     -1.5px -0.7px 0 0.6px rgba(255, 214, 150, 0.95),
-    -1px -0.5px 8px 1px rgba(255, 170, 80, 0.6);
+    1.2px 0.6px 0 0.4px rgba(140, 190, 255, 0.8),
+    -1px -0.5px 8px 1px rgba(255, 170, 80, 0.6),
+    1px 0.5px 7px 0 rgba(80, 130, 255, 0.45);
 }
 .site-nav { display: flex; gap: 18px; }
 .site-nav a {
@@ -266,6 +268,8 @@ a { color: var(--gold); }
   background: radial-gradient(circle at 42% 40%, #2a2522 0%, #141210 70%, #0c0b0a 100%);
   box-shadow:
     calc(-7 * var(--u)) calc(-3 * var(--u)) 0 calc(2 * var(--u)) rgba(255, 214, 150, 0.95),
+    calc(5 * var(--u)) calc(2.5 * var(--u)) 0 calc(1 * var(--u)) rgba(140, 190, 255, 0.75),
+    calc(9 * var(--u)) calc(4 * var(--u)) calc(24 * var(--u)) calc(2 * var(--u)) rgba(80, 130, 255, 0.4),
     calc(-14 * var(--u)) calc(-6 * var(--u)) calc(28 * var(--u)) calc(6 * var(--u)) rgba(255, 170, 80, 0.75),
     0 0 calc(90 * var(--u)) calc(24 * var(--u)) rgba(240, 140, 60, 0.35),
     0 0 calc(220 * var(--u)) calc(60 * var(--u)) rgba(200, 100, 40, 0.18);
@@ -439,6 +443,40 @@ a { color: var(--gold); }
 .why__item h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; color: #fff; }
 .why__item p { margin: 0; color: var(--muted); }
 @media (min-width: 760px) { .why { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 3D extras drawn by js/hero-gpu.js. Each canvas stays invisible until it has
+   drawn a frame, so browsers without WebGPU simply don't show them. */
+.section--why { isolation: isolate; }
+.why__orbs {
+  position: absolute;
+  z-index: -1;
+  left: 0; right: 0;
+  top: 0; bottom: -40px;
+  width: 100%;
+  height: calc(100% + 40px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.why__orbs.is-on { opacity: 1; }
+.section--why.orbs-on .why__item {   /* only while the orbs are drawn */
+  background: rgba(12, 12, 17, 0.88); /* lets the orbs show through a little */
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+}
+.tile__image { position: relative; }
+.tile__icon {                         /* small, in the corner, so the product picture stays visible */
+  position: absolute;
+  right: 10px; bottom: 10px;
+  width: 48px; height: 48px;
+  border: 1px solid rgba(232, 196, 143, 0.35);
+  border-radius: 12px;
+  background: rgba(5, 5, 7, 0.72);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.tile__icon.is-on { opacity: 1; }
 
 /* ---------- Products page ---------- */
 .page { width: 100%; max-width: 1080px; margin: 0 auto; padding: 8px 16px 0; }
