@@ -34,7 +34,7 @@ window.TANATSWA = {
       id: "cv-builder-master-kit",
       // One line for the product card on the home page.
       short: "Editable Gulf-style CV and cover letter templates in Word.",
-      // The little 3D icon on the home page card: "sheet", "grid" or "map" (or leave it out).
+      // The little 3D icon on the home page card: "sheet", "grid", "map" or "chat" (or leave it out).
       icon: "sheet",
       name: "CV Builder Master Kit",
       price: "AED 25.50",
@@ -128,6 +128,51 @@ window.TANATSWA = {
         {
           src: "assets/tracker-inside.webp", width: 1000, height: 750,
           alt: "The seven tabs included in the tracker"
+        }
+      ]
+    },
+    {
+      id: "interview-prep-pack",
+      // One line for the product card on the home page.
+      short: "28 interview questions answered, plus a workbook to practise your own.",
+      icon: "chat",
+      name: "Gulf Interview Prep Pack",
+      price: "AED 19.50",
+      description:
+        "Walk into your UAE interview knowing exactly what to say. A 19-page " +
+        "PDF guide with the questions Gulf employers ask, how to answer them and " +
+        "example answers, plus an Excel workbook to practise until each answer is ready.",
+
+      buyUrl: "https://payhip.com/b/k7CMB",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "19-page PDF guide and an Excel workbook",
+        "The 8 Gulf questions: why the UAE, salary in AED, notice period, visa status and more",
+        "20 common questions, each with how to answer and an example answer",
+        "STAR stories and a 60-second \"Tell me about yourself\"",
+        "Follow-up email templates and an offer letter checklist",
+        "A 7-day plan if your interview is next week"
+      ],
+
+      compatibility: "Works with Microsoft Excel, WPS Office and Google Sheets",
+
+      images: [
+        {
+          src: "assets/interview-cover.webp", width: 1000, height: 750,
+          alt: "Gulf Interview Prep Pack cover with the PDF guide"
+        },
+        {
+          src: "assets/interview-guide.webp", width: 1000, height: 750,
+          alt: "Three guide pages: the Gulf questions, salary talk in AED and the offer letter check"
+        },
+        {
+          src: "assets/interview-workbook.webp", width: 1000, height: 750,
+          alt: "The Answer Bank tab of the workbook, with practice scores and a Ready status"
+        },
+        {
+          src: "assets/interview-inside.webp", width: 1000, height: 750,
+          alt: "What is in the pack: Gulf questions, common questions, STAR stories, emails, offer checklist and a 7-day plan"
         }
       ]
     },

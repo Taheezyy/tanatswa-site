@@ -18,6 +18,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 - `products.html` - Products page (jump links, full details and pictures)
 - `js/home.js`, `js/products.js`, `js/main.js` - build the pages from `config.js` (no need to edit)
 - `js/config.js` - **the file you edit**: prices, links, text, product images
+- `js/hero-gpu.js`, `js/gpu/`, `js/vendor/` - the Home page 3D (eclipse, orbs, card icons). Generated or technical: no need to edit
 - `css/styles.css` - colours and layout (colours are at the top)
 - `assets/` - product images (WebP; `-large` copies are for zooming) and the share-preview image
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` - the site icon
@@ -32,7 +33,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 
 If the Products page only shows "See our products on the Payhip store", there is a typo in `config.js` (usually a missing comma or quote mark).
 
-Note: `index.html` and `products.html` also hold the same store link and email as a backup for visitors whose browser blocks JavaScript: the footer of both pages, plus the "See our products" line in `products.html`. If you ever change them in `config.js`, update those places too (search for `payhip.com/VTANATSWA` and `tanatswainc@gmail.com`).
+Note: `index.html` and `products.html` also hold the same store link and email as a backup for visitors whose browser blocks JavaScript: the footer of both pages, plus the "See our products" line on both pages. If you ever change them in `config.js`, update those places too (search for `payhip.com/VTANATSWA` and `tanatswainc@gmail.com`).
 
 ## 2. Add a new product
 
@@ -41,7 +42,7 @@ Note: `index.html` and `products.html` also hold the same store link and email a
 3. Paste it after the existing block and put a comma `,` between the two blocks.
 4. Give it a new unique `id` (lowercase, dashes), then change the name, price, `short` (the one line on the home page card), description, `buyUrl`, list and images. The product shows up on both the home page grid and the Products page automatically.
    Every image needs `alt` text describing what is in the picture, and the real `width` and `height` in pixels.
-   Optional: `icon` picks the small 3D icon in the corner of the home page card: `"sheet"` (a document), `"grid"` (a spreadsheet) or `"map"`. Leave it out for no icon.
+   Optional: `icon` picks the small 3D icon in the corner of the home page card: `"sheet"` (a document), `"grid"` (a spreadsheet), `"map"` or `"chat"` (a speech bubble). Leave it out for no icon.
 5. The "More products coming soon" card is the `comingSoon` section in the same file. Set it to `null` to hide it.
 
 ## 3. Save your changes and publish
@@ -56,7 +57,7 @@ git push
 
 The site is published with GitHub Pages (**Settings > Pages**: deploy from branch **main**, folder **/ (root)**). Every push to `main` updates the live site after a minute or two.
 
-**Version tags:** in `index.html` and `products.html`, the CSS and script links end in `?v=` plus a date (for example `css/styles.css?v=20261201`). When you change `css/styles.css` or any file in `js/`, change that date in both pages, so returning visitors' browsers fetch the new file instead of an old saved copy. The 3D files in `js/gpu/` follow the date on the `hero-gpu.js` link automatically.
+**Version tags:** in `index.html` and `products.html`, the CSS and script links end in `?v=` plus a date (for example `css/styles.css?v=20261201d`). When you change `css/styles.css` or any file in `js/`, change that date in both pages, so returning visitors' browsers fetch the new file instead of an old saved copy. The 3D files in `js/gpu/` follow the date on the `hero-gpu.js` link automatically.
 
 ## 4. Share preview image
 
@@ -71,6 +72,6 @@ Then commit and push. Social apps cache previews, so a change may take a while t
 ## Notes
 
 - The site uses the Outfit font, hosted in `assets/fonts/` (licence in `OFL.txt`, keep it there). It covers Latin letters; other alphabets such as Arabic fall back to the device's own font.
-- The Home page 3D (the eclipse with its gold ring and blue rim, the orbs behind "Why Tanatswa" and the card icons) uses WebGPU. Browsers without it show the plain version: the CSS eclipse, and no orbs or icons. The card icons only turn when a mouse hovers the card.
+- The Home page 3D (the eclipse with its gold ring and blue rim, the orbs behind "Why Tanatswa" and the card icons) uses WebGPU. Browsers without it show the plain version: the CSS eclipse, and no orbs or icons. The card icons only turn when a mouse hovers the card or it has keyboard focus.
 - The Home animation respects the visitor's "reduce motion" setting.
 - Images were made from the listing artwork. The "What's included" image was edited to remove an unverified delivery claim, and the cover was cropped to remove the app badges. The apps the kit works with are listed in `js/config.js` (`compatibility`).

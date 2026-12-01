@@ -34,7 +34,7 @@
         img.loading = "lazy";
         pic.appendChild(img);
         // Spot for the small 3D icon (drawn by js/hero-gpu.js; stays hidden without WebGPU).
-        if (p.icon === "sheet" || p.icon === "grid" || p.icon === "map") {
+        if (p.icon === "sheet" || p.icon === "grid" || p.icon === "map" || p.icon === "chat") {
           var icon = el("canvas", "tile__icon");
           icon.setAttribute("data-icon", p.icon);
           icon.setAttribute("aria-hidden", "true");

@@ -13,12 +13,14 @@ import { init, effect, surface, frameLoop, clock } from "vgpu";
 const V = new URL(import.meta.url).search;
 const hero = document.querySelector(".hero");
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const ICON_KIND = { sheet: 0, grid: 1, map: 2 };
+const ICON_KIND = { sheet: 0, grid: 1, map: 2, chat: 3 };
 
 // Pointer (laptops) or device tilt (phones), eased each frame. Shared by every view.
 const target = [0, 0];
 const tilt = [0, 0];
-if (!still) {
+// Called once WebGPU is confirmed, so browsers without it don't run these at all.
+function listenForTilt() {
+  if (still) return;
   window.addEventListener("pointermove", (e) => {
     target[0] = (e.clientX / window.innerWidth) * 2 - 1;
     target[1] = (e.clientY / window.innerHeight) * 2 - 1;
@@ -42,7 +44,7 @@ function heroView(gpu, shader) {
   const disc = document.querySelector(".disc");
   if (!hero || !canvas || !disc) return null;
   const surf = surface(gpu, canvas, {
-    dpr: [1, 1.75], alphaMode: "opaque", clearColor: [0.0196, 0.0196, 0.0275, 1],
+    dpr: [1, 1.25], alphaMode: "opaque"   /* soft light needs no extra sharpness; saves GPU work */, clearColor: [0.0196, 0.0196, 0.0275, 1],
   });
   // Where the CSS disc sits, in canvas pixels: the wordmark is laid out around it.
   function layout() {
@@ -166,9 +168,12 @@ async function start() {
   }
   const live = views.filter(Boolean);
   if (!live.length) return;
+  listenForTilt();
 
   const time = clock(gpu);
   let t0 = null;
+  let lastAge = 0;
+  let stillFrames = 0;    // reduced motion: draw, show, then stop
   let handle = null;
   let dead = false;
   let io = null;
@@ -193,14 +198,19 @@ async function start() {
       pending = [];
       if (t0 === null) t0 = time.time;
       const age = time.time - t0;
-      tilt[0] += (target[0] - tilt[0]) * 0.06;
-      tilt[1] += (target[1] - tilt[1]) * 0.06;
+      // Ease toward the pointer at the same speed whatever the frame rate.
+      const ease = 1 - Math.exp(-Math.min(0.1, Math.max(0, age - lastAge)) * 3.7);
+      lastAge = age;
+      tilt[0] += (target[0] - tilt[0]) * ease;
+      tilt[1] += (target[1] - tilt[1]) * ease;
       for (const v of live) {
         if (!v.visible) continue;
         v.update(age);
         frame.pass(v.surf, v.fx);
         if (!v.drawn) { v.drawn = true; pending.push(v); }
       }
+      // Reduced motion: once the still frame is on screen, stop drawing.
+      if (still && ++stillFrames >= 2 && !pending.length) setTimeout(pause, 0);
     } catch (err) {
       fallback(err);
       throw err;          // lets vgpu cancel this frame
@@ -210,7 +220,9 @@ async function start() {
   const anyVisible = () => live.some((v) => v.visible);
   function run() {
     if (dead || handle) return;
-    try { handle = frameLoop(gpu, tick, { fps: still ? 2 : 60 }); } catch (err) { fallback(err); }
+    stillFrames = 0;
+    // 30 fps: the motion is slow, so this looks the same and halves the GPU work.
+    try { handle = frameLoop(gpu, tick, { fps: still ? 4 : 30 }); } catch (err) { fallback(err); }
   }
   function pause() { if (handle) { handle.stop(); handle = null; } }
   function sync() { if (dead) return; anyVisible() && !document.hidden ? run() : pause(); }
@@ -225,6 +237,8 @@ async function start() {
   }, { rootMargin: "100px 0px" });
   live.forEach((v) => io.observe(v.el));
   document.addEventListener("visibilitychange", sync);
+  // Reduced motion stops after one still frame, so redraw it when the size changes.
+  if (still) window.addEventListener("resize", sync, { passive: true });
 
   // If the GPU goes away, fall back to the plain page.
   gpu.lost.then(() => fallback(new Error("GPU device lost")));

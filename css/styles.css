@@ -200,13 +200,13 @@ a { color: var(--gold); }
   --u: min((100vw - 40px) / 723, var(--vh) * 100 / 820, 1.2px);
   position: relative;
   overflow: hidden;                   /* fallback: clips the big glow so there is no sideways scroll */
-  min-height: calc((var(--vh) * 100 - var(--header-h)) * 0.88);
+  min-height: calc((var(--vh) * 100 - var(--header-h)) * 0.74);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 8px 20px calc(var(--vh) * 7);
+  padding: 8px 20px calc(var(--vh) * 3);
 }
 /* Modern browsers: clip sideways only, so the glow can reach behind the header.
    Kept in @supports because older Safari would turn "visible" into a scroll box. */
@@ -305,6 +305,8 @@ a { color: var(--gold); }
   font-weight: 400;
   letter-spacing: calc(6 * var(--u));
   line-height: 1;
+  /* a soft dark halo so "inc" stays readable where it crosses the bright blue rim */
+  text-shadow: 0 0 calc(3 * var(--u)) rgba(5, 5, 7, 0.95), 0 0 calc(10 * var(--u)) rgba(5, 5, 7, 0.9), 0 0 calc(18 * var(--u)) rgba(5, 5, 7, 0.7);
 }
 .tagline {
   position: relative;
@@ -398,6 +400,13 @@ a { color: var(--gold); }
 @media (min-width: 900px) { .section__title { font-size: 34px; } }
 
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+/* Laptops: all four products in one row (with 3 across, the 4th sat alone on a second row) */
+@media (min-width: 1000px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .grid .tile__name { font-size: 18px; }
+  .grid .tile__body { padding: 16px 16px 18px; }
+  .grid .tile__icon { width: 40px; height: 40px; right: 8px; bottom: 8px; border-radius: 10px; }
+}
 
 .tile {
   display: flex;
@@ -461,8 +470,6 @@ a { color: var(--gold); }
 .why__orbs.is-on { opacity: 1; }
 .section--why.orbs-on .why__item {   /* only while the orbs are drawn */
   background: rgba(12, 12, 17, 0.88); /* lets the orbs show through a little */
-  -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
 }
 .tile__image { position: relative; }
 .tile__icon {                         /* small, in the corner, so the product picture stays visible */
