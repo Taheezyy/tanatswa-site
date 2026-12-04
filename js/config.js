@@ -31,6 +31,71 @@ window.TANATSWA = {
   // paste it after the last one (with a comma between blocks) and edit it.
   products: [
     {
+      id: "christmas-at-work-pack",
+      // One line for the product card on the home page.
+      short: "Run the office Secret Santa in minutes, and keep your gift budget on track.",
+      icon: "grid",
+      name: "Christmas at Work Pack",
+      price: "AED 17.50",
+      description:
+        "Everything the office Secret Santa organiser needs: a fillable printable kit " +
+        "from announcement to big reveal, plus a gift and budget tracker that draws " +
+        "the names for you so nobody ever gets themselves.",
+
+      buyUrl: "https://payhip.com/b/AK7I8",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "11-page fillable PDF kit, in A4 and US Letter",
+        "Announcement poster, rules poster and sign-up sheet",
+        "Wishlist cards, draw slips, clue cards and 10 gift tags",
+        "\"Guess your Santa\" game and thank-you notes",
+        "Excel tracker: automatic Secret Santa draw with private messages",
+        "Gift list and Christmas budget in AED"
+      ],
+
+      compatibility: "Works with Microsoft Excel, Google Sheets and any PDF reader",
+
+      images: [
+        { src: "assets/xmas-work-cover.webp", width: 1000, height: 750, alt: "Christmas at Work Pack cover with the Office Secret Santa Kit pages" },
+        { src: "assets/xmas-work-printables.webp", width: 1000, height: 750, alt: "The printable pages: poster, wishlists, draw slips, clue cards, tags and thank-you notes" },
+        { src: "assets/xmas-work-draw.webp", width: 1000, height: 750, alt: "The Secret Santa Draw tab giving each person their name and a private message" },
+        { src: "assets/xmas-work-budget.webp", width: 1000, height: 750, alt: "The Christmas budget tab with gifts by group and extras in AED" }
+      ]
+    },
+    {
+      id: "dubai-christmas-tags-cards",
+      // One line for the product card on the home page.
+      short: "Desert-Christmas gift tags, folding cards and WhatsApp e-cards.",
+      icon: "sheet",
+      name: "Dubai Christmas Tags & Cards",
+      price: "AED 12.50",
+      description:
+        "Christmas, desert style. Six original illustrated designs, from a camel in a " +
+        "Santa hat to a snowy Burj, as printable gift tags, folding cards and e-cards " +
+        "to send home on WhatsApp.",
+
+      buyUrl: "https://payhip.com/b/xYVXk",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "16 gift tags with To/From lines (2 A4 sheets)",
+        "6 folding cards: print on A4, fold to A5",
+        "2 inside pages: printed greeting or write your own",
+        "6 e-cards sized for WhatsApp and Instagram",
+        "Easy print guide"
+      ],
+
+      compatibility: "PDF and PNG, print at home or send from your phone",
+
+      images: [
+        { src: "assets/xmas-dubai-cover.webp", width: 1000, height: 750, alt: "Dubai Christmas Tags and Cards cover with six illustrated designs" },
+        { src: "assets/xmas-dubai-tags.webp", width: 1000, height: 750, alt: "Two sheets of illustrated gift tags with To and From lines" },
+        { src: "assets/xmas-dubai-cards.webp", width: 1000, height: 750, alt: "Six folding Christmas cards with desert designs" },
+        { src: "assets/xmas-dubai-ecards.webp", width: 1000, height: 750, alt: "E-cards shown on two phones, ready to send on WhatsApp" }
+      ]
+    },
+    {
       id: "cv-builder-master-kit",
       // One line for the product card on the home page.
       short: "Editable Gulf-style CV and cover letter templates in Word.",
