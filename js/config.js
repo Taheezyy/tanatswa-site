@@ -54,7 +54,7 @@ window.TANATSWA = {
         "Gift list and Christmas budget in AED"
       ],
 
-      compatibility: "Works with Microsoft Excel, Google Sheets and any PDF reader",
+      compatibility: "Works with Microsoft Excel and any PDF reader",
 
       images: [
         { src: "assets/xmas-work-cover.webp", width: 1000, height: 750, alt: "Christmas at Work Pack cover with the Office Secret Santa Kit pages" },
