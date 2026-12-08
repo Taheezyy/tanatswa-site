@@ -26,6 +26,13 @@
     });
   }
 
+  // GitHub links.
+  if (safeUrl(cfg.githubUrl)) {
+    document.querySelectorAll("[data-github-link]").forEach(function (a) {
+      a.href = cfg.githubUrl;
+    });
+  }
+
   // Contact email links.
   if (cfg.contactEmail) {
     document.querySelectorAll("[data-contact-email]").forEach(function (a) {

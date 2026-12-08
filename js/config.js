@@ -21,6 +21,9 @@ window.TANATSWA = {
   // Instagram page linked in the footer of every page.
   instagramUrl: "https://www.instagram.com/tanatswa.inc/",
 
+  // GitHub profile (pinned repos: Starter Kit preview, skills, animations) linked in the footer.
+  githubUrl: "https://github.com/Taheezyy",
+
   // The quiet card shown under the products. Set to null to hide it.
   comingSoon: {
     heading: "More products coming soon",
