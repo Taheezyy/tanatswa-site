@@ -34,6 +34,39 @@ window.TANATSWA = {
   // paste it after the last one (with a comma between blocks) and edit it.
   products: [
     {
+      id: "uae-2027-leave-planner",
+      // One line for the product card on the home page.
+      short: "Turn 13 leave days into 37 days off around the 2027 UAE holidays.",
+      icon: "grid",
+      name: "UAE 2027 Leave Planner",
+      price: "AED 19",
+      description:
+        "Every 2027 UAE public holiday in one place, and exactly which days to " +
+        "take off to turn a few leave days into long breaks. Track your leave, " +
+        "see the whole year on one sheet and budget each trip in AED.",
+
+      buyUrl: "https://payhip.com/b/5Jnyj",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "Excel and Google Sheets planner with all 2027 UAE public holidays",
+        "8 ready-made leave plans around New Year, both Eids and National Day",
+        "Your settings: Sat + Sun, Fri + Sat or another weekend, and your allowance",
+        "My Leave tracker with your balance, plus a colour-coded year calendar",
+        "Trip budget in AED for each break",
+        "15-page low-ink printable in A4 and US Letter"
+      ],
+
+      compatibility: "Works with Microsoft Excel and Google Sheets, plus a printable PDF",
+
+      images: [
+        { src: "assets/leave-cover.webp", width: 1000, height: 750, alt: "UAE 2027 Leave Planner cover with the year-at-a-glance calendar" },
+        { src: "assets/leave-plans.webp", width: 1000, height: 750, alt: "The Leave Plans tab: eight ready-made breaks with days off and leave needed" },
+        { src: "assets/leave-inside.webp", width: 1000, height: 750, alt: "What is inside: holidays, settings, leave tracker, year calendar, trip budget and printable pages" },
+        { src: "assets/leave-how.webp", width: 1000, height: 750, alt: "Three steps: set your week, choose your breaks, budget and book" }
+      ]
+    },
+    {
       id: "christmas-at-work-pack",
       // One line for the product card on the home page.
       short: "Run the office Secret Santa in minutes, and keep your gift budget on track.",
