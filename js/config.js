@@ -27,7 +27,7 @@ window.TANATSWA = {
   // The quiet card shown under the products. Set to null to hide it.
   comingSoon: {
     heading: "More products coming soon",
-    body: "New digital tools for job seekers and students are on the way."
+    body: "New digital tools for work, money and life in the UAE are on the way."
   },
 
   // One object per product. To add a product, copy a whole { ... } block,
