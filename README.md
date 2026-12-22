@@ -20,6 +20,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 - `js/config.js` - **the file you edit**: prices, links, text, product images
 - `js/hero-gpu.js`, `js/gpu/`, `js/vendor/` - the Home page 3D (eclipse, orbs, card icons). Generated or technical: no need to edit
 - `js/buddy.js`, `js/buddy-model.js`, `js/vendor/three/` - Desk Buddy on the Home page (no need to edit). His tips are `buddyTips` in `js/config.js`
+- `js/stars.js` - the twinkling stars behind both pages (no need to edit)
 - `css/styles.css` - colours and layout (colours are at the top)
 - `assets/` - product images (WebP; `-large` copies are for zooming) and the share-preview image
 - `favicon.ico`, `favicon.png`, `apple-touch-icon.png` - the site icon

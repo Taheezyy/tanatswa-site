@@ -230,6 +230,17 @@ a { color: var(--gold); }
    the layout because the script measures it). */
 .hero.gpu-on .sky, .hero.gpu-on .glow, .hero.gpu-on .disc { visibility: hidden; }
 
+/* Stars (js/stars.js): between the eclipse and the logo on Home, behind everything on Products. */
+.stars {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+.stars--back { z-index: -1; }
+
 .logo {
   position: relative;
   flex: none;
