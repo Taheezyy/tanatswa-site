@@ -27,12 +27,106 @@ window.TANATSWA = {
   // The quiet card shown under the products. Set to null to hide it.
   comingSoon: {
     heading: "More products coming soon",
-    body: "New digital tools for job seekers and students are on the way."
+    body: "New digital tools for work, money and life in the UAE are on the way."
   },
 
   // One object per product. To add a product, copy a whole { ... } block,
   // paste it after the last one (with a comma between blocks) and edit it.
   products: [
+    {
+      id: "gulf-job-hunt-bundle",
+      // One line for the product card on the home page.
+      short: "The CV kit, job tracker and interview pack together, for AED 14.50 less.",
+      icon: "sheet",
+      name: "Gulf Job Hunt Bundle",
+      price: "AED 45",
+      description:
+        "Your CV, your applications and your interview answers, sorted in one go. " +
+        "All three Gulf job kits for AED 45 instead of AED 59.50.",
+
+      buyUrl: "https://payhip.com/b/z4Q3H",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "CV Builder Master Kit: 6 CV templates and 3 matching cover letters",
+        "Gulf Job Hunt Tracker: follow-up dates, interviews and offers in one Excel file",
+        "Gulf Interview Prep Pack: 19-page PDF guide and a practice workbook",
+        "Everything in the three separate kits, on one download page",
+        "Log in to a free Payhip buyer account to download"
+      ],
+
+      compatibility: "CVs: Word, WPS Office and Google Docs. Spreadsheets: Excel, WPS Office and Google Sheets",
+
+      images: [
+        { src: "assets/bundle-cover.webp", width: 1000, height: 750, alt: "Gulf Job Hunt Bundle cover with CV templates, interview guide pages and the job tracker" },
+        { src: "assets/bundle-inside.webp", width: 1000, height: 750, alt: "What is inside each of the three kits: CV Builder Master Kit, Job Hunt Tracker and Interview Prep Pack" },
+        { src: "assets/bundle-how.webp", width: 1000, height: 750, alt: "Four steps: write your CV, track each job, practise your answers and compare offers" }
+      ]
+    },
+    {
+      id: "uae-2027-money-reset",
+      // One line for the product card on the home page.
+      short: "A dirham budget that knows about rent cheques, Eid, summer flights and Tabby.",
+      icon: "grid",
+      name: "UAE 2027 Money Reset",
+      price: "AED 25",
+      description:
+        "A dirham budget for how money works here: rent in cheques, Eid, summer flights, " +
+        "school fees, and the Tabby payment you forgot about.",
+
+      buyUrl: "https://payhip.com/b/WT9jy",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "Dashboard: money in, money out and what is due next, for any month",
+        "Budget and spending log: 50/30/20 or your own split",
+        "Rent cheques and big bills, turned into one monthly amount",
+        "Tabby and Tamara tracker, plus a credit score page",
+        "Three savings challenges in dirhams",
+        "8 low-ink printable pages in A4 and US Letter, and a filled-in example"
+      ],
+
+      compatibility: "Works with Microsoft Excel and Google Sheets, plus printable PDFs",
+
+      images: [
+        { src: "assets/money-cover.webp", width: 1000, height: 750, alt: "UAE 2027 Money Reset cover with the budget dashboard and savings challenge printables" },
+        { src: "assets/money-paylater.webp", width: 1000, height: 750, alt: "The Tabby, Tamara and card instalments tab with what you pay each month" },
+        { src: "assets/money-bigbills.webp", width: 1000, height: 750, alt: "The Big Bills and Rent Cheques tabs with due dates and amounts in AED" },
+        { src: "assets/money-inside.webp", width: 1000, height: 750, alt: "What is inside: dashboard, budget, credit score, savings challenges, printables and an example" }
+      ]
+    },
+    {
+      id: "networking-in-the-uae",
+      // One line for the product card on the home page.
+      short: "11 short videos on what to say at UAE events, from hello to follow-up.",
+      icon: "chat",
+      name: "Networking in the UAE: The First-Move Course",
+      price: "AED 59",
+      description:
+        "Short animated videos that show you exactly what to say at a UAE networking event, " +
+        "from walking up to a stranger to turning a business card into a coffee.",
+
+      buyUrl: "https://payhip.com/b/sG7Ic",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "11 vertical videos, 1 to 2 minutes each, made for your phone",
+        "Core course (7 videos): the first move, walking up, the ask and the follow-up",
+        "Graduate track (2): career fairs, and from contact to mentor",
+        "Business-owner track (2): be remembered, and from a card to a coffee",
+        "11 two-page notes PDFs with the exact words to say",
+        "33-question quiz that works offline in any browser"
+      ],
+
+      compatibility: "Videos (MP4), notes (PDF) and a quiz (HTML). Voices are AI-generated",
+
+      images: [
+        { src: "assets/networking-cover.webp", width: 1000, height: 750, alt: "Networking in the UAE course cover with the notes and a video on a phone" },
+        { src: "assets/networking-videos.webp", width: 1000, height: 750, alt: "Three of the course videos shown on phone screens" },
+        { src: "assets/networking-notes.webp", width: 1000, height: 750, alt: "The two-page notes and the 33-question quiz" },
+        { src: "assets/networking-tracks.webp", width: 1000, height: 750, alt: "Three tracks: core course, graduate track and business-owner track" }
+      ]
+    },
     {
       id: "uae-2027-leave-planner",
       // One line for the product card on the home page.
@@ -64,6 +158,38 @@ window.TANATSWA = {
         { src: "assets/leave-plans.webp", width: 1000, height: 750, alt: "The Leave Plans tab: eight ready-made breaks with days off and leave needed" },
         { src: "assets/leave-inside.webp", width: 1000, height: 750, alt: "What is inside: holidays, settings, leave tracker, year calendar, trip budget and printable pages" },
         { src: "assets/leave-how.webp", width: 1000, height: 750, alt: "Three steps: set your week, choose your breaks, budget and book" }
+      ]
+    },
+    {
+      id: "digital-shop-starter-kit",
+      // One line for the product card on the home page.
+      short: "Build your own shop website with Claude and Claude Code.",
+      icon: "sheet",
+      name: "Digital Shop Starter Kit",
+      price: "AED 30",
+      description:
+        "The workflow behind this website, turned into a template you can reuse with Claude " +
+        "and Claude Code. Fill in one file, run one command and get a shop site for your own products.",
+
+      buyUrl: "https://payhip.com/b/87PXF",
+      buyLabel: "Buy on Payhip",
+
+      included: [
+        "Website template and builder: home, products, privacy, terms and refund pages",
+        "6 step-by-step guides with copy-paste prompts",
+        "6 Claude skills, from store listings to publishing",
+        "Buy buttons link to Payhip, Gumroad, Etsy, Shopify, Ko-fi and more",
+        "A worked example: a real six-product shop",
+        "For intermediate Claude users. No HTML needed"
+      ],
+
+      compatibility: "Needs a Claude plan with Claude Code, Python 3.9+ and a free GitHub account. Not affiliated with Anthropic",
+
+      images: [
+        { src: "assets/starter-cover.webp", width: 1000, height: 750, alt: "Digital Shop Starter Kit cover with the finished site on two phones" },
+        { src: "assets/starter-inside.webp", width: 1000, height: 750, alt: "What is inside: guides, Claude skills, one file to fill in, website, example and project map" },
+        { src: "assets/starter-site.webp", width: 1000, height: 750, alt: "The site it builds: home, products with galleries and legal pages" },
+        { src: "assets/starter-how.webp", width: 1000, height: 750, alt: "How it works: fill in site.yml, run the build and publish free" }
       ]
     },
     {
