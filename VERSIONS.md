@@ -1,0 +1,11 @@
+# Saved versions of the site
+
+GitHub keeps every version. To go back to one, ask Claude to "restore the site to v1.1" (or whichever you want).
+
+| Version | What it looks like | Date | Files |
+|---|---|---|---|
+| v1.0 | Original eclipse, all 11 products | 22 Dec 2026 | [Browse](https://github.com/Taheezyy/tanatswa-site/tree/c8ec1a5fbdfbf4be9cbb992536e8f0fbccbec146) |
+| v1.1 | Desk Buddy and the starry background, original eclipse | 22 Dec 2026 | [Browse](https://github.com/Taheezyy/tanatswa-site/tree/3a8c53e132a4b327707faf983b36ef9657cf8fe8) |
+| v1.2 | Diamond Ring eclipse | 22 Dec 2026 | [Pull request 4](https://github.com/Taheezyy/tanatswa-site/pull/4) |
+
+The eclipse looks we didn't use are in `eclipse-drafts/`.

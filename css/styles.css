@@ -91,7 +91,7 @@ a { color: var(--gold); }
   position: sticky;
   top: 0;
   z-index: 5;
-  background: rgba(5, 5, 7, 0.86);
+  background: rgba(5, 5, 7, 0.94);     /* no blur here: it had to be redone on every frame of the moving eclipse */
   border-bottom: 1px solid rgba(232, 196, 143, 0.14);
   display: flex;
   align-items: center;
@@ -161,9 +161,6 @@ a { color: var(--gold); }
   .site-nav a { font-size: 14px; padding: 0 2px; }
   .header-logo { font-size: 18px; gap: 6px; }
 }
-@supports (backdrop-filter: blur(1px)) {
-  .site-header { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-}
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -212,7 +209,7 @@ a { color: var(--gold); }
    Kept in @supports because older Safari would turn "visible" into a scroll box. */
 @supports (overflow-x: clip) { .hero { overflow-x: clip; overflow-y: visible; } }
 
-/* Live WebGPU eclipse: fills the hero, fades into the page at the bottom. */
+/* Live eclipse (js/eclipse.js): fills the hero, the shader fades it into the page at the bottom. */
 .hero__gpu {
   position: absolute;
   inset: 0;
@@ -221,8 +218,6 @@ a { color: var(--gold); }
   height: 100%;
   opacity: 0;
   transition: opacity 0.6s ease;
-  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent);
-          mask-image: linear-gradient(to bottom, #000 78%, transparent);
   pointer-events: none;
 }
 .hero.gpu-on .hero__gpu { opacity: 1; }
@@ -265,25 +260,32 @@ a { color: var(--gold); }
   width: calc(1280 * var(--u));
   height: calc(1280 * var(--u));
   background: radial-gradient(circle closest-side,
-    rgba(255, 186, 110, 0.55) 0%,
-    rgba(214, 120, 52, 0.28) 35.94%,
-    rgba(90, 40, 20, 0.12) 65.63%,
+    rgba(255, 186, 110, 0.34) 0%,
+    rgba(214, 120, 52, 0.15) 35.94%,
+    rgba(90, 40, 20, 0.06) 65.63%,
     rgba(0, 0, 0, 0) 100%);
 }
-.disc {                                 /* dark disc, gold rim on the left, soft halo */
+.disc {                                 /* dark disc with a thin rim: gold on the left, blue on the right */
   left: calc(271.5 * var(--u));
   top: 0;
   width: calc(430 * var(--u));
   height: calc(430 * var(--u));
   border-radius: 50%;
-  background: radial-gradient(circle at 42% 40%, #2a2522 0%, #141210 70%, #0c0b0a 100%);
+  background: radial-gradient(circle at 42% 40%, #1d1a18 0%, #100e0d 70%, #080707 100%);
   box-shadow:
-    calc(-7 * var(--u)) calc(-3 * var(--u)) 0 calc(2 * var(--u)) rgba(255, 214, 150, 0.95),
-    calc(5 * var(--u)) calc(2.5 * var(--u)) 0 calc(1 * var(--u)) rgba(140, 190, 255, 0.75),
-    calc(9 * var(--u)) calc(4 * var(--u)) calc(24 * var(--u)) calc(2 * var(--u)) rgba(80, 130, 255, 0.4),
-    calc(-14 * var(--u)) calc(-6 * var(--u)) calc(28 * var(--u)) calc(6 * var(--u)) rgba(255, 170, 80, 0.75),
-    0 0 calc(90 * var(--u)) calc(24 * var(--u)) rgba(240, 140, 60, 0.35),
-    0 0 calc(220 * var(--u)) calc(60 * var(--u)) rgba(200, 100, 40, 0.18);
+    calc(-2.5 * var(--u)) calc(-1.5 * var(--u)) 0 calc(1 * var(--u)) rgba(255, 226, 170, 0.95),
+    calc(2 * var(--u)) calc(1 * var(--u)) 0 calc(0.5 * var(--u)) rgba(130, 170, 255, 0.7),
+    calc(-12 * var(--u)) calc(-6 * var(--u)) calc(36 * var(--u)) calc(4 * var(--u)) rgba(255, 180, 90, 0.7),
+    calc(14 * var(--u)) calc(6 * var(--u)) calc(60 * var(--u)) calc(6 * var(--u)) rgba(70, 110, 230, 0.4);
+}
+.disc::after {                          /* the "diamond": a flash of sunlight on the rim */
+  content: "";
+  position: absolute;
+  left: 15%; top: 14.3%;
+  width: calc(420 * var(--u));
+  height: calc(420 * var(--u));
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle closest-side, #fff 0%, #fff6e2 6%, rgba(255, 214, 150, 0.6) 14%, rgba(255, 180, 90, 0.2) 38%, transparent 100%);
 }
 
 .wordmark {                             /* runs across the disc */

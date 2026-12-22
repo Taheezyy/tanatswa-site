@@ -75,7 +75,7 @@ export function createBuddy(canvas) {
   head.position.y = 0.45;
   buddy.add(head);
   add(head, new THREE.RoundedBoxGeometry(0.34, 0.27, 0.21, 12, 0.1), orange, 0, 0, 0);
-  const face = canvasTexture(512, 360);
+  const face = canvasTexture(256, 180);
   add(head, roundedRect(0.265, 0.19, 0.055), new THREE.MeshBasicMaterial({ map: face, toneMapped: false }), 0, 0, 0.1065);
   add(head, new THREE.CapsuleGeometry(0.009, 0.1, 8, 16), brown, 0, 0.19, 0);
   add(head, new THREE.SphereGeometry(0.025, 24, 16), brown, 0, 0.135, 0).scale.y = 0.5;
@@ -104,15 +104,15 @@ export function createBuddy(canvas) {
   rim.position.set(2.4, 0.8, -1.4);
   scene.add(rim);
 
-  const f = face.image.getContext("2d");
+  const f = face.image.getContext("2d", { willReadFrequently: true });   // kept in memory: quick to hand to the 3D view
   let drawn = "";
   function drawFace(dx, dy, blink, talk) {
-    const key = [dx, dy, blink, talk].map((n) => n.toFixed(2)).join();
+    const key = [dx, dy, blink, talk].map((n) => n.toFixed(1)).join();
     if (key === drawn) return;          // skip the texture upload when nothing changed
     drawn = key;
-    f.setTransform(1, 0, 0, 1, 0, 0);
+    f.setTransform(0.5, 0, 0, 0.5, 0, 0);
     f.fillStyle = SCREEN; f.fillRect(0, 0, 512, 360);
-    f.translate(dx * 30, dy * 20);
+    f.translate(+dx.toFixed(1) * 30, +dy.toFixed(1) * 20);
     f.strokeStyle = GOLD; f.lineWidth = 24; f.lineCap = "round";
     for (const x of [170, 342]) {
       f.beginPath();

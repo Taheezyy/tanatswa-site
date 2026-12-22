@@ -21,7 +21,7 @@
   var shot = null, nextShot = 4;
 
   function resize() {
-    var ratio = Math.min(window.devicePixelRatio || 1, 2);
+    var ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = Math.round(w * ratio);
     canvas.height = Math.round(h * ratio);

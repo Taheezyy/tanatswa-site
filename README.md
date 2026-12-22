@@ -18,8 +18,9 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 - `products.html` - Products page (jump links, full details and pictures)
 - `js/home.js`, `js/products.js`, `js/main.js` - build the pages from `config.js` (no need to edit)
 - `js/config.js` - **the file you edit**: prices, links, text, product images
-- `js/hero-gpu.js`, `js/gpu/`, `js/vendor/` - the Home page 3D (eclipse, orbs, card icons). Generated or technical: no need to edit
+- `js/hero-gpu.js`, `js/gpu/`, `js/vendor/` - the Home page 3D (orbs, card icons). Generated or technical: no need to edit
 - `js/buddy.js`, `js/buddy-model.js`, `js/vendor/three/` - Desk Buddy on the Home page (no need to edit). His tips are `buddyTips` in `js/config.js`
+- `js/eclipse.js` - the live "Diamond Ring" eclipse on the Home page (no need to edit). The other looks we drafted are kept in `eclipse-drafts/`
 - `js/stars.js` - the twinkling stars behind both pages (no need to edit)
 - `css/styles.css` - colours and layout (colours are at the top)
 - `assets/` - product images (WebP; `-large` copies are for zooming) and the share-preview image
@@ -61,6 +62,10 @@ The site is published with GitHub Pages (**Settings > Pages**: deploy from branc
 
 **Version tags:** in `index.html` and `products.html`, the CSS and script links end in `?v=` plus a date (for example `css/styles.css?v=20261201d`). When you change `css/styles.css` or any file in `js/`, change that date in both pages, so returning visitors' browsers fetch the new file instead of an old saved copy. The 3D files in `js/gpu/` follow the date on the `hero-gpu.js` link automatically.
 
+### Go back to an older version
+
+Every version of the site is kept on GitHub and listed in `VERSIONS.md`. To go back, ask Claude to "restore the site to" that version, or open the pull request that made the change and press **Revert**.
+
 ## 4. Share preview image
 
 WhatsApp, Facebook and X need **full web addresses**. They are set for https://taheezyy.github.io/tanatswa-site/. If the site ever moves (new repository name, username or domain), update these three lines in the `<head>` of **both** `index.html` and `products.html`:
@@ -74,7 +79,7 @@ Then commit and push. Social apps cache previews, so a change may take a while t
 ## Notes
 
 - The site uses the Outfit font, hosted in `assets/fonts/` (licence in `OFL.txt`, keep it there). It covers Latin letters; other alphabets such as Arabic fall back to the device's own font.
-- The Home page 3D (the eclipse with its gold ring and blue rim, the orbs behind "Why Tanatswa" and the card icons) uses WebGPU. Browsers without it show the plain version: the CSS eclipse, and no orbs or icons. The card icons only turn when a mouse hovers the card or it has keyboard focus.
+- The eclipse uses WebGL, which nearly every browser has; without it a plain CSS eclipse shows. The orbs behind "Why Tanatswa" and the card icons use WebGPU; browsers without it simply don't show them. The card icons only turn when a mouse hovers the card or it has keyboard focus.
 - Desk Buddy is a still picture (`assets/buddy.webp`) on phones and tablets. On computers he is live 3D (three.js, WebGL): he follows the mouse, waves on hover, and each click shows the next tip. The 3D files are only downloaded on computers. Without WebGL, or with "reduce motion" on, the picture stays and the tips still work.
 - The Home animation respects the visitor's "reduce motion" setting.
 - Images were made from the listing artwork. The "What's included" image was edited to remove an unverified delivery claim, and the cover was cropped to remove the app badges. The apps the kit works with are listed in `js/config.js` (`compatibility`).
