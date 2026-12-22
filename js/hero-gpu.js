@@ -1,17 +1,15 @@
-/* Home page 3D: draws with WebGPU (vgpu) on three kinds of canvas:
-     - the hero eclipse, with its gold ring and blue rim (.hero__gpu)
+/* Home page 3D: draws with WebGPU (vgpu) on two kinds of canvas:
      - the gold and blue orbs behind "Why Tanatswa" (.why__orbs)
      - the small product icons on the cards (.tile__icon, made by js/home.js)
    One GPU device and one draw loop serve them all, and only what is on screen is drawn.
-   If WebGPU is missing or anything fails, the page looks as before: the CSS eclipse
-   stays, and the orbs and icons simply don't appear. Nothing to edit here for normal use.
+   If WebGPU is missing or anything fails, the orbs and icons simply
+   don't appear. The eclipse is separate (js/eclipse.js). Nothing to edit here for normal use.
    Shader sources live in vgpu-lab/src/*.wgsl and are rebuilt into js/gpu/*.shader.json
    with `node build.mjs` in that folder. */
 import { init, effect, surface, frameLoop, clock } from "vgpu";
 
 // Same version tag as this script's own link in index.html, so the shaders refresh with it.
 const V = new URL(import.meta.url).search;
-const hero = document.querySelector(".hero");
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ICON_KIND = { sheet: 0, grid: 1, map: 2, chat: 3 };
 
@@ -39,42 +37,6 @@ async function loadShader(name) {
 }
 
 /* Each view: { surf, fx, el, update(age), shown(), visible } */
-function heroView(gpu, shader) {
-  const canvas = document.querySelector(".hero__gpu");
-  const disc = document.querySelector(".disc");
-  if (!hero || !canvas || !disc) return null;
-  const surf = surface(gpu, canvas, {
-    dpr: [1, 1.25], alphaMode: "opaque"   /* soft light needs no extra sharpness; saves GPU work */, clearColor: [0.0196, 0.0196, 0.0275, 1],
-  });
-  // Where the CSS disc sits, in canvas pixels: the wordmark is laid out around it.
-  function layout() {
-    const c = canvas.getBoundingClientRect();
-    const d = disc.getBoundingClientRect();
-    const k = surf.dpr;
-    return {
-      res: [surf.size[0], surf.size[1]],
-      center: [(d.left + d.width / 2 - c.left) * k, (d.top + d.height / 2 - c.top) * k],
-      radius: (d.width / 2) * k,
-    };
-  }
-  const fx = effect(gpu, shader, {
-    set: { params: { ...layout(), tilt: [0, 0], time: 2.0, intro: still ? 1 : 0 } },
-  });
-  return {
-    surf, fx, el: hero,
-    update(age) {
-      fx.set({ params: {
-        ...layout(),
-        tilt: still ? [0, 0] : [tilt[0], tilt[1]],
-        time: still ? 2.0 : 2.0 + age,
-        intro: still ? 1 : Math.min(1, age / 1.6),
-      } });
-    },
-    shown() { hero.classList.add("gpu-on"); },   // hides the CSS eclipse layers
-    hide() { hero.classList.remove("gpu-on"); },
-  };
-}
-
 function orbsView(gpu, shader) {
   const canvas = document.querySelector(".why__orbs");
   if (!canvas) return null;
@@ -139,9 +101,8 @@ function iconView(gpu, shader, canvas, index) {
   };
 }
 
-// Back to the plain page: CSS eclipse on, orbs and icons hidden.
+// Back to the plain page: orbs and icons hidden.
 function plainPage() {
-  hero && hero.classList.remove("gpu-on");
   document.querySelectorAll(".why__orbs, .tile__icon").forEach((c) => c.classList.remove("is-on"));
   document.querySelectorAll(".orbs-on").forEach((s) => s.classList.remove("orbs-on"));
 }
@@ -155,12 +116,11 @@ function tryView(make, ...args) {
 async function start() {
   if (!("gpu" in navigator)) return;
   // Each shader loads on its own, so one missing file only drops that part.
-  const [eclipse, orbs, icons] = await Promise.all(
-    ["eclipse", "orbs", "icons"].map((n) => loadShader(n).catch(() => null)));
+  const [orbs, icons] = await Promise.all(
+    ["orbs", "icons"].map((n) => loadShader(n).catch(() => null)));
   const gpu = await init({ powerPreference: "low-power" });
 
   const views = [
-    eclipse && tryView(heroView, gpu, eclipse),
     orbs && tryView(orbsView, gpu, orbs),
   ];
   if (icons) {
@@ -193,7 +153,7 @@ async function start() {
   function tick(frame) {
     try {
       // Canvases drawn last frame made it to the screen: show them now. (Showing them
-      // before the frame is submitted could hide the CSS eclipse behind a blank canvas.)
+      // before the frame is submitted could flash a blank canvas.)
       for (const v of pending) v.shown();
       pending = [];
       if (t0 === null) t0 = time.time;
