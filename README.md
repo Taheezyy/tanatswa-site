@@ -64,7 +64,7 @@ The site is published with GitHub Pages (**Settings > Pages**: deploy from branc
 
 ### Go back to an older version
 
-Every version of the site is saved on GitHub under **Releases** (https://github.com/Taheezyy/tanatswa-site/releases). To go back, ask Claude to "restore the site to" that version, or open the pull request that made the change and press **Revert**.
+Every version of the site is kept on GitHub and listed in `VERSIONS.md`. To go back, ask Claude to "restore the site to" that version, or open the pull request that made the change and press **Revert**.
 
 ## 4. Share preview image
 
