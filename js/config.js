@@ -30,6 +30,19 @@ window.TANATSWA = {
     body: "New digital tools for work, money and life in the UAE are on the way."
   },
 
+  // What Desk Buddy says on the home page (computers only). He starts with the first one
+  // and each click shows the next. `product` is a product id from the list below and adds
+  // a link to it with the words in `link`; leave both out for a tip without a link.
+  // Keep each text to about 60 characters.
+  buddyTips: [
+    { text: "Hi, I'm Buddy. Click me and I'll point you to the right kit." },
+    { text: "Applying for jobs in the Gulf? Start with your CV.", product: "cv-builder-master-kit", link: "See the CV kit" },
+    { text: "Interview coming up? Practise your answers first.", product: "interview-prep-pack", link: "See the prep pack" },
+    { text: "Want to know where your dirhams go each month?", product: "uae-2027-money-reset", link: "See the Money Reset" },
+    { text: "Planning time off in 2027? Make your leave go further.", product: "uae-2027-leave-planner", link: "See the Leave Planner" },
+    { text: "New to Dubai? This guide is free.", product: "dubai-guide", link: "See the free guide" }
+  ],
+
   // One object per product. To add a product, copy a whole { ... } block,
   // paste it after the last one (with a comma between blocks) and edit it.
   products: [

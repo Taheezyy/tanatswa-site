@@ -1,0 +1,2 @@
+three 0.188.0 (https://threejs.org, MIT licence), cut down to the parts js/buddy.js uses.
+Made with esbuild 0.28.2 (--bundle --minify --format=esm).

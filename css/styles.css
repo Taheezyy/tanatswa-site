@@ -230,6 +230,17 @@ a { color: var(--gold); }
    the layout because the script measures it). */
 .hero.gpu-on .sky, .hero.gpu-on .glow, .hero.gpu-on .disc { visibility: hidden; }
 
+/* Stars (js/stars.js): between the eclipse and the logo on Home, behind everything on Products. */
+.stars {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+.stars--back { z-index: -1; }
+
 .logo {
   position: relative;
   flex: none;
@@ -398,6 +409,65 @@ a { color: var(--gold); }
 .section__title { margin: 0 0 20px; font-size: 28px; font-weight: 600; line-height: 1.2; }
 .section__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 @media (min-width: 900px) { .section__title { font-size: 34px; } }
+
+/* Desk Buddy: stands on the top edge of the product cards. Phones get the still
+   picture; computers get the live one, a speech bubble and a button (js/buddy.js). */
+.section__head { position: relative; }
+.buddy {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 96px;
+  aspect-ratio: 480 / 540;
+  transform: translateX(-50%);
+  pointer-events: none;                 /* the picture never blocks the page; the button and link do take clicks */
+}
+@media (max-width: 360px) { .buddy { left: 51%; width: 70px; } }   /* small phones: clear of the heading and the link */
+.buddy__still, .buddy__live { position: absolute; inset: 0; width: 100%; height: 100%; }
+.buddy__live, .buddy__bubble, .buddy__button { display: none; }
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {   /* same as DESKTOP in js/buddy.js */
+  .buddy { left: 64%; width: 176px; transform: none; }
+  .buddy__live { display: block; visibility: hidden; }
+  .buddy.is-live .buddy__live { visibility: visible; }
+  .buddy.is-live .buddy__still { visibility: hidden; }
+  .buddy__button:not([hidden]) {
+    display: block;
+    position: absolute;
+    inset: 8% 12% 0;
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .buddy__bubble:not([hidden]) {
+    display: block;
+    position: absolute;
+    right: calc(100% - 2px);
+    bottom: 34px;
+    width: 236px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1.35;
+    pointer-events: auto;
+  }
+  .buddy__bubble::after {               /* the little tail pointing at him */
+    content: "";
+    position: absolute;
+    right: -7px; bottom: 26px;
+    width: 12px; height: 12px;
+    border: solid var(--line);
+    border-width: 1px 1px 0 0;
+    background: var(--surface);
+    transform: rotate(45deg);
+  }
+  .buddy__bubble p { margin: 0; }
+  .buddy__bubble a:not([hidden]) { display: inline-block; padding: 4px 0 2px; font-weight: 500; }
+}
 
 .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
 /* Laptops: all four products in one row (with 3 across, the 4th sat alone on a second row) */
