@@ -54,8 +54,8 @@ window.TANATSWA = {
       name: "Gulf Job Hunt Bundle",
       price: "AED 45",
       description:
-        "Your CV, your applications and your interview answers, sorted in one go. " +
-        "All three Gulf job kits for AED 45 instead of AED 59.50.",
+        "Write your CV, keep on top of every application and walk into interviews prepared. " +
+        "All three kits for AED 45 instead of AED 59.50.",
 
       buyUrl: "https://payhip.com/b/z4Q3H",
       buyLabel: "Buy on Payhip",
@@ -148,9 +148,9 @@ window.TANATSWA = {
       name: "UAE 2027 Leave Planner",
       price: "AED 19",
       description:
-        "Every 2027 UAE public holiday in one place, and exactly which days to " +
-        "take off to turn a few leave days into long breaks. Track your leave, " +
-        "see the whole year on one sheet and budget each trip in AED.",
+        "Turn 13 leave days into 37 days off in 2027. See every UAE public holiday " +
+        "and exactly which days to take off, track your leave and budget each trip " +
+        "in AED. Eid dates are expected dates until the UAE confirms them.",
 
       buyUrl: "https://payhip.com/b/5Jnyj",
       buyLabel: "Buy on Payhip",
@@ -181,8 +181,8 @@ window.TANATSWA = {
       name: "Digital Shop Starter Kit",
       price: "AED 30",
       description:
-        "The workflow behind this website, turned into a template you can reuse with Claude " +
-        "and Claude Code. Fill in one file, run one command and get a shop site for your own products.",
+        "Get your own shop website for your digital products. Fill in one file, run one command " +
+        "and host it free. It's the workflow behind this website, for Claude and Claude Code.",
 
       buyUrl: "https://payhip.com/b/87PXF",
       buyLabel: "Buy on Payhip",
@@ -279,8 +279,9 @@ window.TANATSWA = {
       name: "CV Builder Master Kit",
       price: "AED 25.50",
       description:
-        "Editable CV and cover letter templates for Gulf job seekers. " +
-        "Pick a style, add your details and export a polished A4 document.",
+        "Fill in your details and get a CV that shows what Gulf employers look for: " +
+        "nationality, visa status, notice period and a photo where it's needed. " +
+        "Editable templates, with matching cover letters.",
 
       // Where the "Buy on Payhip" button goes (opens in a new tab).
       buyUrl: "https://payhip.com/b/vXpc6",
@@ -334,9 +335,9 @@ window.TANATSWA = {
       name: "Gulf Job Hunt Tracker",
       price: "AED 14.50",
       description:
-        "One spreadsheet for every application, interview and offer in your " +
-        "Gulf job search. Follow-up dates fill in for you, and a red flag shows " +
-        "who to chase today.",
+        "Know who to chase today, which job sites get you interviews and which offer " +
+        "is worth the most. One spreadsheet for your whole Gulf job search, with " +
+        "follow-up dates that fill in for you.",
 
       buyUrl: "https://payhip.com/b/b3cWm",
       buyLabel: "Buy on Payhip",
@@ -424,9 +425,9 @@ window.TANATSWA = {
       name: "Navigating Dubai: Free Guide",
       price: "Free",
       description:
-        "A phone-friendly PDF guide to your first week in Dubai, everyday " +
-        "savings, cheap days out and job hunting. Every price and rule is " +
-        "researched and dated.",
+        "Get your first week in Dubai sorted: SIM, Nol card, getting around, and the " +
+        "Metro rules that can cost you AED 100. Plus cheap days out and job hunting, " +
+        "in a PDF made for your phone. Every price and rule is researched and dated.",
 
       buyUrl: "https://payhip.com/b/Ierq8",
       buyLabel: "Get it free",
