@@ -8,5 +8,6 @@ GitHub keeps every version. To go back to one, ask Claude to "restore the site t
 | v1.1 | Desk Buddy and the starry background, original eclipse | 22 Dec 2026 | [Browse](https://github.com/Taheezyy/tanatswa-site/tree/3a8c53e132a4b327707faf983b36ef9657cf8fe8) |
 | v1.2 | Diamond Ring eclipse | 22 Dec 2026 | [Pull request 4](https://github.com/Taheezyy/tanatswa-site/pull/4) |
 | v1.3 | New product descriptions that match Payhip, same look | 24 Dec 2026 | [Pull request 5](https://github.com/Taheezyy/tanatswa-site/pull/5) |
+| v1.4 | New eclipse in the link preview picture, same pages | 24 Dec 2026 | [Pull request 6](https://github.com/Taheezyy/tanatswa-site/pull/6) |
 
 The eclipse looks we didn't use are in `eclipse-drafts/`.
