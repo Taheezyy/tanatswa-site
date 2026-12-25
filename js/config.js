@@ -48,6 +48,9 @@ window.TANATSWA = {
   products: [
     {
       id: "gulf-job-hunt-bundle",
+      // The ids of the products in this bundle. They are shown right after it, each with
+      // the line "Or get all three for AED 45" (worked out from the prices in this file).
+      bundleOf: ["cv-builder-master-kit", "job-hunt-tracker", "interview-prep-pack"],
       // One line for the product card on the home page.
       short: "The CV kit, job tracker and interview pack together, for AED 14.50 less.",
       icon: "sheet",

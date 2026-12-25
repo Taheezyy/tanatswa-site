@@ -513,6 +513,9 @@ a { color: var(--gold); }
 .tile__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tile__actions .btn { flex: 1 1 auto; }
 
+/* "Or get all three for AED 45", on products that are in a bundle (js/bundles.js) */
+.offer { align-self: flex-start; display: inline-block; margin-top: 10px; padding: 4px 0; font-weight: 500; }
+
 /* Link to the free Payday Split tool (split.html) */
 .payday {
   display: grid;

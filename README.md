@@ -18,6 +18,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 - `products.html` - Products page (jump links, full details and pictures)
 - `split.html`, `js/split.js`, `css/split.css` - Payday Split, the free paycheck splitter (the percentages and jar names are at the top of `js/split.js`)
 - `js/home.js`, `js/products.js`, `js/main.js` - build the pages from `config.js` (no need to edit)
+- `js/bundles.js` - puts a bundle's products next to it and adds the "Or get all three for..." line (no need to edit)
 - `js/config.js` - **the file you edit**: prices, links, text, product images
 - `js/hero-gpu.js`, `js/gpu/`, `js/vendor/` - the Home page 3D (orbs, card icons). Generated or technical: no need to edit
 - `js/buddy.js`, `js/buddy-model.js`, `js/vendor/three/` - Desk Buddy on the Home page (no need to edit). His tips are `buddyTips` in `js/config.js`
@@ -47,6 +48,7 @@ Note: `index.html` and `products.html` also hold the same store link and email a
 4. Give it a new unique `id` (lowercase, dashes), then change the name, price, `short` (the one line on the home page card), description, `buyUrl`, list and images. The product shows up on both the home page grid and the Products page automatically.
    Every image needs `alt` text describing what is in the picture, and the real `width` and `height` in pixels.
    Optional: `icon` picks the small 3D icon in the corner of the home page card: `"sheet"` (a document), `"grid"` (a spreadsheet), `"map"` or `"chat"` (a speech bubble). Leave it out for no icon.
+   For a bundle, add `bundleOf: ["first-id", "second-id"]` with the ids of the products in it. Those products move to right after the bundle, and each one shows "Or get both for AED ..." with a link to it. The line only shows when the bundle costs less than its products bought one by one.
 5. The "More products coming soon" card is the `comingSoon` section in the same file. Set it to `null` to hide it.
 
 ## 3. Save your changes and publish
