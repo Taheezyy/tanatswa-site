@@ -17,6 +17,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 - `index.html` - Home page (animated logo, product cards, "Why Tanatswa")
 - `products.html` - Products page (jump links, full details and pictures)
 - `split.html`, `js/split.js`, `css/split.css` - Payday Split, the free paycheck splitter (the percentages and jar names are at the top of `js/split.js`)
+- `portfolio/` - Vaughn's personal portfolio page. The shop pages don't link to it
 - `js/home.js`, `js/products.js`, `js/main.js` - build the pages from `config.js` (no need to edit)
 - `js/bundles.js` - puts a bundle's products next to it and adds the "Or get all three..." line (no need to edit)
 - `js/config.js` - **the file you edit**: prices, links, text, product images
