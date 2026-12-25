@@ -11,5 +11,6 @@ GitHub keeps every version. To go back to one, ask Claude to "restore the site t
 | v1.4 | New eclipse in the link preview picture, same pages | 24 Dec 2026 | [Pull request 6](https://github.com/Taheezyy/tanatswa-site/pull/6) |
 | v1.5 | New free tool, Payday Split, with a link on the Home page | 25 Dec 2026 | `split.html` |
 | v1.6 | The three job kits sit next to their bundle, each with "Or get all three for AED 45" | 25 Dec 2026 | `js/bundles.js` |
+| v1.7 | Every product is free, with "Get it free" buttons. The old prices are in v1.6 | 25 Dec 2026 | `js/config.js` |
 
 The eclipse looks we didn't use are in `eclipse-drafts/`.
