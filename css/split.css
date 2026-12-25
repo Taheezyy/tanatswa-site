@@ -38,6 +38,7 @@
 .jar__coin { transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1); }
 .jar__coin.is-out { opacity: 0; transform: translateY(-70px); }
 .jar__name { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; }
+.jar__amount { display: block; color: #fff; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .split__total { min-height: 26px; margin: 12px 0 0; text-align: center; text-wrap: balance; color: var(--muted); }
 .split__total.is-off { color: #ffb59c; font-weight: 500; }
 

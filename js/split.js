@@ -6,8 +6,8 @@
     { id: "needs", name: "Needs", color: "#f2c27e", what: "Rent, food, bills", guide: "Rent, bills, groceries, transport, phone, school fees and the minimum on any debt." },
     { id: "give", name: "Give", color: "#f2a0b5", what: "Family, charity", guide: "Money home, charity, or helping a friend out. If you support family every month, raise this one." },
     { id: "fun", name: "Fun", color: "#ff9a5c", what: "Spend it, no guilt", guide: "Brunch, trips, clothes, games. When the jar is empty, wait for payday." },
-    { id: "save", name: "Save", color: "#7fd6bd", what: "Rainy days, flights", guide: "First, enough for three months of needs. After that, flights, deposits and big buys." },
-    { id: "grow", name: "Grow", color: "#94adff", what: "Investing, learning", guide: "Money for later: long-term investing, or a course that helps you earn more." }
+    { id: "save", name: "Save", color: "#7fd6bd", what: "Money you'll spend later", guide: "Money you'll spend later. First, enough to cover three months of needs. After that, flights, deposits and big buys." },
+    { id: "grow", name: "Grow", color: "#94adff", what: "Money you leave alone", guide: "Money you leave alone to build up, like long-term investing. A course that helps you earn more counts too." }
   ];
   var PRESETS = [
     { name: "The payday split", pct: [55, 5, 10, 15, 15] },
@@ -63,7 +63,7 @@
     fig.style.setProperty("--jar", j.color);
     fig.innerHTML = '<svg viewBox="0 0 80 176"><path d="M18 8h44v8c9 4 12 9 12 18v122c0 10-6 16-16 16H22c-10 0-16-6-16-16V34c0-9 3-14 12-18z" fill="#fff" fill-opacity=".05"/>' + coins +
       '<path d="M18 8h44v8c9 4 12 9 12 18v122c0 10-6 16-16 16H22c-10 0-16-6-16-16V34c0-9 3-14 12-18z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.8"/>' +
-      '<path d="M13 36v96" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><rect x="15" y="3" width="50" height="8" rx="4" fill="currentColor"/></svg><span class="jar__name">' + j.name + "</span>";
+      '<path d="M13 36v96" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><rect x="15" y="3" width="50" height="8" rx="4" fill="currentColor"/></svg><span class="jar__name">' + j.name + '</span><span class="jar__amount"></span>';
     $("jars").appendChild(fig);
 
     var li = document.createElement("li");
@@ -102,9 +102,12 @@
   // ---- Show the current split ----
   function draw() {
     var a = amounts(), total = sum(state.pct), left = 100 - total;
+    // Coins on screen always add up to 20 when the split adds up to 100%.
+    var coinsIn = share(Math.min(COINS, Math.round(total / 5)), state.pct);
     JARS.forEach(function (j, i) {
-      var coins = Math.round(state.pct[i] / 5);
-      if (state.pct[i] > 0 && !coins) coins = 1;
+      var coins = total ? coinsIn[i] : 0;
+      $("jars").children[i].querySelector(".jar__amount").textContent = Math.max.apply(null, a) < 100000 ? money(Math.round(a[i]))
+        : a[i].toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 });   // 185.2K: long numbers would collide
       $("jars").children[i].querySelectorAll(".jar__coin").forEach(function (c, k) { c.classList.toggle("is-out", k >= coins); });
       var row = $("rows").children[i], box = row.querySelector(".step input");
       row.classList.toggle("is-moved", !!state.moved[i]);
