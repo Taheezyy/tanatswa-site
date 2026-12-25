@@ -513,6 +513,20 @@ a { color: var(--gold); }
 .tile__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tile__actions .btn { flex: 1 1 auto; }
 
+/* Link to the free Payday Split tool (split.html) */
+.payday {
+  display: grid;
+  gap: 18px;
+  align-items: center;
+  padding: 24px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.payday .section__title { margin-bottom: 6px; }
+.payday p { margin: 0; max-width: 56ch; color: var(--muted); }
+@media (min-width: 760px) { .payday { grid-template-columns: 1fr auto; padding: 28px 32px; } }
+
 .why { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .why__item {
   padding: 20px;

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payday Split | Free paycheck splitter by Tanatswa Inc</title>
+  <meta name="description" content="Type your pay and see how much goes to needs, giving, fun, saving and growing. Free, and your numbers stay on your phone.">
+  <meta name="theme-color" content="#050507">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <!-- Share preview (WhatsApp, Facebook, X). These need the full web address: if the site
+       moves, update og:url, og:image and twitter:image in both pages (see README, step 4). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tanatswa Inc">
+  <meta property="og:title" content="Payday Split | Free paycheck splitter by Tanatswa Inc">
+  <meta property="og:description" content="Type your pay and see how much goes to needs, giving, fun, saving and growing. Free, and your numbers stay on your phone.">
+  <meta property="og:url" content="https://taheezyy.github.io/tanatswa-site/split.html">
+  <meta property="og:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image-diamond.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tanatswa Inc logo: a diamond-ring eclipse behind the wordmark">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Payday Split | Free paycheck splitter by Tanatswa Inc">
+  <meta name="twitter:description" content="Type your pay and see how much goes to needs, giving, fun, saving and growing. Free, and your numbers stay on your phone.">
+  <meta name="twitter:image" content="https://taheezyy.github.io/tanatswa-site/assets/og-image-diamond.jpg">
+
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20261225a">
+  <link rel="stylesheet" href="css/split.css?v=20261225a">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="header-logo" href="index.html" aria-label="Tanatswa Inc, home">
+      <span class="mini-eclipse" aria-hidden="true"></span>
+      <span aria-hidden="true">tanatswa<span class="header-logo__dot"></span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page split">
+    <h1>Split your pay before you spend it</h1>
+    <p class="page__intro">Picture your pay as 20 coins. Each coin is 5%, and every coin gets a jar.</p>
+
+    <noscript><p class="products-fallback">The calculator needs JavaScript. By hand: 55% needs, 5% giving, 10% fun, 15% saving, 15% growing.</p></noscript>
+
+    <div class="split__layout">
+      <section class="split__top" aria-label="Your pay">
+        <div class="pay">
+          <label class="pay__label" for="pay">Your pay this month</label>
+          <div class="pay__field">
+            <label class="sr-only" for="currency">Currency</label>
+            <select id="currency">
+              <option>AED</option><option>USD</option><option>GBP</option><option>EUR</option><option>SAR</option><option>QAR</option><option>ZAR</option><option>INR</option><option>PKR</option><option>PHP</option><option>KES</option><option>NGN</option>
+            </select>
+            <input id="pay" type="text" inputmode="decimal" autocomplete="off" value="5,000">
+          </div>
+        </div>
+        <div class="jars" id="jars" aria-hidden="true"></div>
+        <p class="split__total" id="total" role="status"></p>
+      </section>
+
+      <section class="split__side" aria-label="Your jars">
+        <div class="presets" role="group" aria-label="Pick a starting split" id="presets"></div>
+        <ul class="rows" id="rows"></ul>
+        <div class="split__actions">
+          <button class="btn" type="button" id="copy">Copy my split</button>
+          <button class="btn btn--ghost" type="button" id="next">Clear the ticks</button>
+        </div>
+        <p class="split__note" id="copied" role="status"></p>
+      </section>
+    </div>
+
+    <section class="fit" aria-labelledby="fit-title">
+      <h2 id="fit-title">Rent bigger than that?</h2>
+      <p>In the UAE it often is. Add up what you must pay each month: rent, bills, food, transport and any debt.</p>
+      <div class="fit__row">
+        <label for="must">Must-pay total</label>
+        <input id="must" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 3,400">
+      </div>
+      <div class="fit__answer" id="fit" role="status"></div>
+      <button class="btn btn--small" type="button" id="fit-btn" hidden>Make it fit</button>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">What goes in each jar</h2>
+      <dl id="guide"></dl>
+      <h2>On payday</h2>
+      <ol>
+        <li>Move the Save and Grow money first, the same day your pay lands. A standing order does it for you.</li>
+        <li>Pay the must-pays, or set the rent money aside if you pay by cheque.</li>
+        <li>Send the Give money.</li>
+        <li>What is left in Fun is yours. No guilt.</li>
+      </ol>
+      <p class="split__note">Paying off a credit card or loan? Many people send the Grow money there first, because card interest usually costs more than investing earns. This is a general guide, not financial advice. It is a five-jar take on the well-known six-jars method.</p>
+    </section>
+
+    <aside class="after">
+      <h2>Want to track the whole year?</h2>
+      <p>The UAE 2027 Money Reset is a dirham budget with rent cheques, big bills and a Tabby and Tamara tracker.</p>
+      <a class="btn btn--ghost" href="products.html#uae-2027-money-reset">See the Money Reset</a>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="header-logo" href="index.html" aria-label="Tanatswa Inc, home">
+          <span class="mini-eclipse" aria-hidden="true"></span>
+          <span aria-hidden="true">tanatswa<span class="header-logo__dot"></span></span>
+        </a>
+        <p>Simple digital tools for work, money and life in the UAE.</p>
+      </div>
+      <div class="site-footer__col">
+        <h2>Contact</h2>
+        <p>Questions about an order? Email us.</p>
+        <a href="mailto:tanatswainc@gmail.com" data-contact-email>tanatswainc@gmail.com</a>
+      </div>
+      <div class="site-footer__col">
+        <h2>Find us</h2>
+        <a href="https://payhip.com/VTANATSWA" target="_blank" rel="noopener" data-store-link>Payhip store</a>
+        <a href="https://www.instagram.com/tanatswa.inc/" target="_blank" rel="noopener" data-instagram-link>Instagram @tanatswa.inc</a>
+        <a href="https://github.com/Taheezyy" target="_blank" rel="noopener" data-github-link>GitHub: free projects &amp; previews</a>
+      </div>
+    </div>
+    <p class="copyright">&copy; <span data-year>2026</span> Tanatswa Inc</p>
+  </footer>
+
+  <script src="js/config.js?v=20261224a"></script>
+  <script src="js/main.js?v=20261224a"></script>
+  <script src="js/stars.js?v=20261224a"></script>
+  <script src="js/split.js?v=20261225a"></script>
+</body>
+</html>

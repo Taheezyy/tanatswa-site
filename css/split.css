@@ -1,0 +1,144 @@
+/* Payday Split (split.html). Colours of the five jars are set in js/split.js. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.split h2 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.2; }
+
+.pay__label { display: block; margin-bottom: 6px; font-weight: 500; }
+.pay__field {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.pay__field:focus-within { box-shadow: 0 0 0 3px rgba(242, 194, 126, 0.35); }
+.pay__field select, .pay__field input {
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 600 20px/1 var(--font);
+}
+.pay__field select { height: 68px; padding: 0 4px 0 14px; color: var(--gold-soft); }
+.pay__field option { background: var(--surface); color: var(--text); }
+.pay__field input {
+  flex: 1;
+  height: 68px;
+  padding: 0 18px 0 6px;
+  font-size: 40px;
+  text-align: right;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pay__field input:focus, .pay__field input:focus-visible { outline: none; }
+
+/* The jars: 20 coins, one coin for every 5% */
+.jars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 20px; }
+.jar { margin: 0; text-align: center; color: var(--jar); }
+.jar svg { display: block; width: 100%; height: auto; overflow: visible; }
+.jar__coin { transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.jar__coin.is-out { opacity: 0; transform: translateY(-70px); }
+.jar__name { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; }
+.split__total { min-height: 26px; margin: 12px 0 0; text-align: center; text-wrap: balance; color: var(--muted); }
+.split__total.is-off { color: #ffb59c; font-weight: 500; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.presets button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 15px/1 var(--font);
+  cursor: pointer;
+}
+.presets button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+
+.rows { margin: 0; padding: 0; list-style: none; }
+.row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(232, 196, 143, 0.16);
+}
+.row__tick { position: relative; grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; cursor: pointer; }
+.row__tick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.row__tick span {
+  position: absolute;
+  inset: 7px;
+  border: 2px solid var(--jar);
+  border-radius: 50%;
+  color: #050507;
+  pointer-events: none;
+}
+.row__tick input:checked + span { background: var(--jar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23050507' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 88% no-repeat; }
+.row__tick input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; }
+.row__name { font-size: 18px; font-weight: 600; color: #fff; }
+.row__amount { font-size: 22px; font-weight: 600; color: var(--jar); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row__what { color: var(--muted); font-size: 15px; line-height: 1.35; }
+.row.is-moved .row__what { color: var(--jar); }
+.step { display: flex; align-items: center; justify-content: flex-end; }
+.step button {
+  width: 44px; height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: 500 24px/1 var(--font);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.step button:hover { background: rgba(232, 196, 143, 0.12); }
+.step label { display: flex; align-items: center; color: var(--text); font-size: 16px; }
+.step input {
+  width: 30px; height: 36px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font: 600 16px/1 var(--font);
+  text-align: right;
+}
+.split__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.split__actions .btn { flex: 1 1 150px; min-width: 0; padding: 0 16px; border: 0; cursor: pointer; }
+.split__note { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+.fit, .how, .after { margin-top: 48px; }
+.fit p { margin: 0 0 14px; max-width: 60ch; }
+.fit__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-weight: 500; }
+.fit__row input {
+  width: 190px; height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: #fff;
+  font: 600 20px/1 var(--font);
+}
+.fit__row input::placeholder { color: #85858f; font-weight: 400; }
+.fit__answer { margin: 14px 0; max-width: 60ch; }
+.fit .btn { border: 0; cursor: pointer; }
+.how dl { margin: 0 0 40px; }
+.how dl div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(232, 196, 143, 0.16); }
+.how dt { font-weight: 600; color: var(--jar); }
+.how dd { margin: 0; }
+.how ol { margin: 0; padding-left: 22px; max-width: 65ch; }
+.how li { padding: 4px 0; }
+.how li::marker { color: var(--gold); font-weight: 600; }
+.how .split__note { max-width: 70ch; }
+.after { padding: 24px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.after p { margin: 0 0 18px; max-width: 60ch; }
+
+@media (max-width: 380px) { .pay__field input { font-size: 34px; } }
+@media (min-width: 900px) {
+  .split__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .split__top { position: sticky; top: calc(var(--header-h) + 24px); }
+  .jars { gap: 12px; }
+}
+@media (max-width: 899px) { .split__side { margin-top: 20px; } }
+.btn[hidden] { display: none; }
+.split .btn:disabled { opacity: 0.45; cursor: default; transform: none; }
