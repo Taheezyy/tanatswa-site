@@ -38,8 +38,8 @@
 /* Coins fall in plain gold and take the jar's colour once they land */
 .jar__coin { color: var(--jar); transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1), color 0.5s ease 0.75s; }
 .jar__coin.is-out { opacity: 0; color: #ffd15a; transform: translateY(-70px); }
-.jar__name { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; }
-.jar__amount { display: block; color: #fff; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.jar__name { display: block; margin-top: 6px; font-size: 15px; font-weight: 500; }
+.jar__amount { display: block; color: #fff; font-size: clamp(15px, 4.9vw, 22px); font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
 .jar__coins { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .split__total { min-height: 26px; margin: 12px 0 0; text-align: center; text-wrap: balance; color: var(--muted); }
 .split__total.is-off { color: #ffb59c; font-weight: 500; }

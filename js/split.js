@@ -141,7 +141,7 @@
       var p = mustPct(), needs = state.pct[0];
       if (p > 100) text = "Your must-pays are " + state.cur + " " + money(Math.round((state.must - state.pay) * 100) / 100) + " more than your pay. A split can't fix that, so start with the biggest one: usually rent or debt.";
       else if (p > needs) {
-        text = "Your must-pays take " + p + "% of your pay, and the Needs jar has " + needs + "%. Bend the split takes the extra from the other four jars.";
+        text = "Your must-pays take " + p + "% of your pay, and the Needs jar has " + needs + "%. Bend the split to take the extra from the other four jars.";
         btn.hidden = false;
       } else text = "That fits. Must-pays take " + p + "% of your pay and the Needs jar has " + needs + "%.";
     }
