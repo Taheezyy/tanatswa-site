@@ -9,5 +9,6 @@ GitHub keeps every version. To go back to one, ask Claude to "restore the site t
 | v1.2 | Diamond Ring eclipse | 22 Dec 2026 | [Pull request 4](https://github.com/Taheezyy/tanatswa-site/pull/4) |
 | v1.3 | New product descriptions that match Payhip, same look | 24 Dec 2026 | [Pull request 5](https://github.com/Taheezyy/tanatswa-site/pull/5) |
 | v1.4 | New eclipse in the link preview picture, same pages | 24 Dec 2026 | [Pull request 6](https://github.com/Taheezyy/tanatswa-site/pull/6) |
+| v1.5 | New free tool, Payday Split, with a link on the Home page | 25 Dec 2026 | `split.html` |
 
 The eclipse looks we didn't use are in `eclipse-drafts/`.

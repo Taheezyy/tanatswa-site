@@ -1,6 +1,6 @@
 # Tanatswa Inc website
 
-A two-page static site (Home and Products). No build step, no framework: you edit plain files, commit and push.
+A static site: Home, Products and the free Payday Split tool. No build step, no framework: you edit plain files, commit and push.
 
 Live at https://taheezyy.github.io/tanatswa-site/
 
@@ -16,6 +16,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 
 - `index.html` - Home page (animated logo, product cards, "Why Tanatswa")
 - `products.html` - Products page (jump links, full details and pictures)
+- `split.html`, `js/split.js`, `css/split.css` - Payday Split, the free paycheck splitter (the percentages and jar names are at the top of `js/split.js`)
 - `js/home.js`, `js/products.js`, `js/main.js` - build the pages from `config.js` (no need to edit)
 - `js/config.js` - **the file you edit**: prices, links, text, product images
 - `js/hero-gpu.js`, `js/gpu/`, `js/vendor/` - the Home page 3D (orbs, card icons). Generated or technical: no need to edit
@@ -60,7 +61,7 @@ git push
 
 The site is published with GitHub Pages (**Settings > Pages**: deploy from branch **main**, folder **/ (root)**). Every push to `main` updates the live site after a minute or two.
 
-**Version tags:** in `index.html` and `products.html`, the CSS and script links end in `?v=` plus a date (for example `css/styles.css?v=20261201d`). When you change `css/styles.css` or any file in `js/`, change that date in both pages, so returning visitors' browsers fetch the new file instead of an old saved copy. The 3D files in `js/gpu/` follow the date on the `hero-gpu.js` link automatically.
+**Version tags:** in `index.html` and `products.html`, the CSS and script links end in `?v=` plus a date (for example `css/styles.css?v=20261201d`). When you change `css/styles.css` or any file in `js/`, change that date in every page that uses it, so returning visitors' browsers fetch the new file instead of an old saved copy. The 3D files in `js/gpu/` follow the date on the `hero-gpu.js` link automatically.
 
 ### Go back to an older version
 
