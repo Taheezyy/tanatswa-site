@@ -49,19 +49,19 @@ window.TANATSWA = {
     {
       id: "gulf-job-hunt-bundle",
       // The ids of the products in this bundle. They are shown right after it, each with
-      // the line "Or get all three for AED 45" (worked out from the prices in this file).
+      // the line "Or get all three free" (worked out from the prices in this file).
       bundleOf: ["cv-builder-master-kit", "job-hunt-tracker", "interview-prep-pack"],
       // One line for the product card on the home page.
-      short: "The CV kit, job tracker and interview pack together, for AED 14.50 less.",
+      short: "The CV kit, job tracker and interview pack together in one download.",
       icon: "sheet",
       name: "Gulf Job Hunt Bundle",
-      price: "AED 45",
+      price: "Free",
       description:
         "Write your CV, keep on top of every application and walk into interviews prepared. " +
-        "All three kits for AED 45 instead of AED 59.50.",
+        "All three kits, free, in one download.",
 
       buyUrl: "https://payhip.com/b/z4Q3H",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "CV Builder Master Kit: 6 CV templates and 3 matching cover letters",
@@ -85,13 +85,13 @@ window.TANATSWA = {
       short: "A dirham budget that knows about rent cheques, Eid, summer flights and Tabby.",
       icon: "grid",
       name: "UAE 2027 Money Reset",
-      price: "AED 25",
+      price: "Free",
       description:
         "A dirham budget for how money works here: rent in cheques, Eid, summer flights, " +
         "school fees, and the Tabby payment you forgot about.",
 
       buyUrl: "https://payhip.com/b/WT9jy",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "Dashboard: money in, money out and what is due next, for any month",
@@ -117,13 +117,13 @@ window.TANATSWA = {
       short: "11 short videos on what to say at UAE events, from hello to follow-up.",
       icon: "chat",
       name: "Networking in the UAE: The First-Move Course",
-      price: "AED 59",
+      price: "Free",
       description:
         "Short animated videos that show you exactly what to say at a UAE networking event, " +
         "from walking up to a stranger to turning a business card into a coffee.",
 
       buyUrl: "https://payhip.com/b/sG7Ic",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "11 vertical videos, 1 to 2 minutes each, made for your phone",
@@ -149,14 +149,14 @@ window.TANATSWA = {
       short: "Turn 13 leave days into 37 days off around the 2027 UAE holidays.",
       icon: "grid",
       name: "UAE 2027 Leave Planner",
-      price: "AED 19",
+      price: "Free",
       description:
         "Turn 13 leave days into 37 days off in 2027. See every UAE public holiday " +
         "and exactly which days to take off, track your leave and budget each trip " +
         "in AED. Eid dates are expected dates until the UAE confirms them.",
 
       buyUrl: "https://payhip.com/b/5Jnyj",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "Excel and Google Sheets planner with all 2027 UAE public holidays",
@@ -182,13 +182,13 @@ window.TANATSWA = {
       short: "Build your own shop website with Claude and Claude Code.",
       icon: "sheet",
       name: "Digital Shop Starter Kit",
-      price: "AED 30",
+      price: "Free",
       description:
         "Get your own shop website for your digital products. Fill in one file, run one command " +
         "and host it free. It's the workflow behind this website, for Claude and Claude Code.",
 
       buyUrl: "https://payhip.com/b/87PXF",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "Website template and builder: home, products, privacy, terms and refund pages",
@@ -214,14 +214,14 @@ window.TANATSWA = {
       short: "Run the office Secret Santa in minutes, and keep your gift budget on track.",
       icon: "grid",
       name: "Christmas at Work Pack",
-      price: "AED 17.50",
+      price: "Free",
       description:
         "Everything the office Secret Santa organiser needs: a fillable printable kit " +
         "from announcement to big reveal, plus a gift and budget tracker that draws " +
         "the names for you so nobody ever gets themselves.",
 
       buyUrl: "https://payhip.com/b/AK7I8",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "11-page fillable PDF kit, in A4 and US Letter",
@@ -247,14 +247,14 @@ window.TANATSWA = {
       short: "Desert-Christmas gift tags, folding cards and WhatsApp e-cards.",
       icon: "sheet",
       name: "Dubai Christmas Tags & Cards",
-      price: "AED 12.50",
+      price: "Free",
       description:
         "Christmas, desert style. Six original illustrated designs, from a camel in a " +
         "Santa hat to a snowy Burj, as printable gift tags, folding cards and e-cards " +
         "to send home on WhatsApp.",
 
       buyUrl: "https://payhip.com/b/xYVXk",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "16 gift tags with To/From lines (2 A4 sheets)",
@@ -280,15 +280,15 @@ window.TANATSWA = {
       // The little 3D icon on the home page card: "sheet", "grid", "map" or "chat" (or leave it out).
       icon: "sheet",
       name: "CV Builder Master Kit",
-      price: "AED 25.50",
+      price: "Free",
       description:
         "Fill in your details and get a CV that shows what Gulf employers look for: " +
         "nationality, visa status, notice period and a photo where it's needed. " +
         "Editable templates, with matching cover letters.",
 
-      // Where the "Buy on Payhip" button goes (opens in a new tab).
+      // Where the "Get it free" button goes (opens in a new tab).
       buyUrl: "https://payhip.com/b/vXpc6",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       // Bullet list under "What's included".
       included: [
@@ -336,14 +336,14 @@ window.TANATSWA = {
       short: "Track every application, interview and offer in one spreadsheet.",
       icon: "grid",
       name: "Gulf Job Hunt Tracker",
-      price: "AED 14.50",
+      price: "Free",
       description:
         "Know who to chase today, which job sites get you interviews and which offer " +
         "is worth the most. One spreadsheet for your whole Gulf job search, with " +
         "follow-up dates that fill in for you.",
 
       buyUrl: "https://payhip.com/b/b3cWm",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "1 Excel file (.xlsx) with 7 tabs",
@@ -381,14 +381,14 @@ window.TANATSWA = {
       short: "28 interview questions answered, plus a workbook to practise your own.",
       icon: "chat",
       name: "Gulf Interview Prep Pack",
-      price: "AED 19.50",
+      price: "Free",
       description:
         "Walk into your UAE interview knowing exactly what to say. A 19-page " +
         "PDF guide with the questions Gulf employers ask, how to answer them and " +
         "example answers, plus an Excel workbook to practise until each answer is ready.",
 
       buyUrl: "https://payhip.com/b/k7CMB",
-      buyLabel: "Buy on Payhip",
+      buyLabel: "Get it free",
 
       included: [
         "19-page PDF guide and an Excel workbook",
