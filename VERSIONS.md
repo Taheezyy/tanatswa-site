@@ -12,5 +12,6 @@ GitHub keeps every version. To go back to one, ask Claude to "restore the site t
 | v1.5 | New free tool, Payday Split, with a link on the Home page | 25 Dec 2026 | `split.html` |
 | v1.6 | The three job kits sit next to their bundle, each with "Or get all three for AED 45" | 25 Dec 2026 | `js/bundles.js` |
 | v1.7 | Every product is free, with "Get it free" buttons. The old prices are in v1.6 | 25 Dec 2026 | `js/config.js` |
+| v1.8 | New personal portfolio page. The shop pages are the same | 25 Dec 2026 | `portfolio/` |
 
 The eclipse looks we didn't use are in `eclipse-drafts/`.
