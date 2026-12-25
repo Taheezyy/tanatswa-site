@@ -268,6 +268,11 @@
     buy.setAttribute("aria-describedby", note.id);
     details.appendChild(buy);
     details.appendChild(note);
+    if (p.bundle) {                              // set by js/bundles.js
+      var offer = el("a", "offer", p.bundle.text + " in the " + p.bundle.name);
+      offer.href = "#" + p.bundle.id;
+      details.appendChild(offer);
+    }
     if (p.description) details.appendChild(el("p", "product__desc", p.description));
 
     var incTitle = el("h3", "product__subhead", "What’s included");

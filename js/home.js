@@ -55,6 +55,13 @@
       body.appendChild(top);
       if (p.short || p.description) body.appendChild(el("p", "tile__text", p.short || p.description));
 
+      if (p.bundle) {                            // set by js/bundles.js
+        var offer = el("a", "offer", p.bundle.text);
+        offer.href = "products.html#" + p.bundle.id;
+        offer.setAttribute("aria-label", p.bundle.text + ": " + p.bundle.name);
+        body.appendChild(offer);
+      }
+
       var actions = el("div", "tile__actions");
       var buy = el("a", "btn btn--small", p.buyLabel || "Buy");
       buy.href = safeUrl(p.buyUrl) || safeUrl(cfg.storeUrl) || "https://payhip.com/VTANATSWA";
