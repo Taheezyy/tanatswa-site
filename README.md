@@ -34,7 +34,7 @@ IMPORTANT: this repository is **public**, including its history. Never put the k
 
 1. Open `js/config.js`.
 2. Change only the text between the quote marks, for example `price: "Free"` or `price: "AED 25.50"` or `buyUrl: "https://payhip.com/b/vXpc6"`. The price lives only in `config.js` (it is not written in the page descriptions). Links must start with `https://`.
-3. `storeUrl` is the Payhip store link used in the footer of both pages. `contactEmail` is the footer email. `instagramUrl` is the Instagram link in the footer.
+3. `storeUrl` is the Payhip store link used in the footer of both pages. `contactEmail` is the footer email. `instagramUrl`, `tiktokUrl`, `youtubeUrl` and `facebookUrl` are the social links in the footer.
 4. Save, then commit and push (see step 3). Refresh the live site after a minute.
 
 If the Products page only shows "See our products on the Payhip store", there is a typo in `config.js` (usually a missing comma or quote mark).

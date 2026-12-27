@@ -21,6 +21,15 @@ window.TANATSWA = {
   // Instagram page linked in the footer of every page.
   instagramUrl: "https://www.instagram.com/tanatswa.inc/",
 
+  // TikTok page linked in the footer of every page.
+  tiktokUrl: "https://www.tiktok.com/@tanatswainc",
+
+  // YouTube page linked in the footer of every page.
+  youtubeUrl: "https://www.youtube.com/@tanatswainc",
+
+  // Facebook page linked in the footer of every page.
+  facebookUrl: "https://www.facebook.com/profile.php?id=61597430317105",
+
   // GitHub profile (pinned repos: Starter Kit preview, skills, animations) linked in the footer.
   githubUrl: "https://github.com/Taheezyy",
 

@@ -13,5 +13,6 @@ GitHub keeps every version. To go back to one, ask Claude to "restore the site t
 | v1.6 | The three job kits sit next to their bundle, each with "Or get all three for AED 45" | 25 Dec 2026 | `js/bundles.js` |
 | v1.7 | Every product is free, with "Get it free" buttons. The old prices are in v1.6 | 25 Dec 2026 | `js/config.js` |
 | v1.8 | New personal portfolio page. The shop pages are the same | 25 Dec 2026 | `portfolio/` |
+| v1.9 | TikTok, YouTube and Facebook links next to Instagram at the bottom of every shop page | 28 Dec 2026 | `js/config.js` |
 
 The eclipse looks we didn't use are in `eclipse-drafts/`.
