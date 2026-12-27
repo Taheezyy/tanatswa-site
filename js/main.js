@@ -19,12 +19,14 @@
     });
   }
 
-  // Instagram links.
-  if (safeUrl(cfg.instagramUrl)) {
-    document.querySelectorAll("[data-instagram-link]").forEach(function (a) {
-      a.href = cfg.instagramUrl;
+  // Social links: data-tiktok-link gets tiktokUrl, and so on.
+  ["instagram", "tiktok", "youtube", "facebook"].forEach(function (name) {
+    var url = safeUrl(cfg[name + "Url"]);
+    if (!url) return;
+    document.querySelectorAll("[data-" + name + "-link]").forEach(function (a) {
+      a.href = url;
     });
-  }
+  });
 
   // GitHub links.
   if (safeUrl(cfg.githubUrl)) {
