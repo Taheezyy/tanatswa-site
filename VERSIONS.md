@@ -14,5 +14,6 @@ GitHub keeps every version. To go back to one, ask Claude to "restore the site t
 | v1.7 | Every product is free, with "Get it free" buttons. The old prices are in v1.6 | 25 Dec 2026 | `js/config.js` |
 | v1.8 | New personal portfolio page. The shop pages are the same | 25 Dec 2026 | `portfolio/` |
 | v1.9 | TikTok, YouTube and Facebook links next to Instagram at the bottom of every shop page | 28 Dec 2026 | `js/config.js` |
+| v1.10 | The boy and the windmill video added to the portfolio page | 29 Dec 2026 | `portfolio/` |
 
 The eclipse looks we didn't use are in `eclipse-drafts/`.
